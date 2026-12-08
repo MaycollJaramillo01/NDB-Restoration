@@ -1,0 +1,28 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { site } from '../config/site';
+---
+<LegalLayout title="Terms of Use | NDB Restoration" description="Terms that apply to the use of ndbrestoration.com, the website of NDB Restoration Services LLC in Atlanta, Georgia." heading="Terms of Use" path="/terms-of-use" updated="December 8, 2026">
+  <p>These terms apply to your use of ndbrestoration.com, operated by {site.legalName}. By using the site you agree to them.</p>
+
+  <h2>Information on this site</h2>
+  <p>The content on this site, including our guides, is general information about property damage and restoration. It is not professional advice for your specific property. Every property and every loss is different; the scope, timing and cost of any work are set only after an assessment and agreed with you directly.</p>
+
+  <h2>Requests and communication</h2>
+  <p>Submitting a request through the website does not create a contract for services. For emergencies, call {site.phone.display}. Do not rely on the online form for urgent situations, and if anyone is in danger, call 911.</p>
+
+  <h2>Intellectual property</h2>
+  <p>The NDB Restoration name, logo and the content we created for this site belong to {site.legalName}. Some photographs of Atlanta are used under public-domain or Creative Commons licenses and are credited in the site footer.</p>
+
+  <h2>Links to other websites</h2>
+  <p>We link to other websites, such as public safety agencies, for your convenience. We are not responsible for their content or practices.</p>
+
+  <h2>Limitation of liability</h2>
+  <p>The site is provided “as is”. To the extent permitted by law, {site.legalName} is not liable for any damages arising from the use of, or inability to use, this website or its content.</p>
+
+  <h2>Governing law</h2>
+  <p>These terms are governed by the laws of the State of Georgia, United States.</p>
+
+  <h2>Changes</h2>
+  <p>We may update these terms. The date at the top shows when they last changed. Questions: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+</LegalLayout>

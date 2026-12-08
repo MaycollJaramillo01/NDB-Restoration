@@ -1,0 +1,91 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../config/site';
+import { breadcrumbs, BUSINESS_ID } from '../lib/schema';
+import fire from '../assets/images/fire-inspection.jpg';
+import mold from '../assets/images/mold-wall.jpg';
+
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }];
+const principles = [
+  { title: 'Respond with urgency', text: 'Disasters arrive without warning, so our emergency line is available 24 hours a day, 7 days a week. The first priority is always to stop the damage from spreading.' },
+  { title: 'Find the cause', text: 'Removing what you can see is not enough. With mold, leaks and water damage we look for why it happened, so the problem does not come back.' },
+  { title: 'Manage it start to finish', text: 'One team handles the emergency response, the cleanup and the reconstruction, so property owners are not left coordinating several contractors.' },
+  { title: 'Work with care', text: 'A damaged home or business is stressful. We explain what we find and what we plan to do, and treat the property and the people in it with consideration.' },
+];
+const aboutSchema = { '@context': 'https://schema.org', '@type': 'AboutPage', url: `${site.url}/about`, about: { '@id': BUSINESS_ID } };
+---
+<BaseLayout
+  title="About NDB Restoration | Atlanta Property Damage Restoration"
+  description="NDB Restoration Services LLC is an Atlanta, GA restoration company helping homeowners and businesses recover from water, fire, mold and storm damage. Emergency line 24/7."
+  schema={[breadcrumbs(crumbs), aboutSchema]}
+>
+  <section aria-labelledby="page-title">
+    <div class="frame grid-12 gap-y-6 pb-12 pt-10 lg:pb-16 lg:pt-16">
+      <div class="col-span-12 lg:col-span-8 lg:col-start-5 xl:col-start-6">
+        <Breadcrumbs items={crumbs} />
+        <h1 id="page-title" class="mt-6 text-xl">About NDB Restoration</h1>
+        <p class="mt-6 max-w-[48ch] text-lead">{site.legalName} is a restoration company in Atlanta, Georgia. We help homeowners and businesses recover from water, fire, mold and storm damage.</p>
+      </div>
+    </div>
+    <div class="grid gap-2 px-[var(--gutter)] md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <div class="aspect-[16/10] overflow-hidden">
+        <Picture src={fire} formats={['avif', 'webp']} widths={[640, 960, 1280, 1536]} sizes="(min-width: 768px) 66vw, 100vw" alt="Two restoration technicians in respirators inspecting a smoke-damaged wall" loading="eager" class="photo photo-mono" pictureAttributes={{ class: 'contents' }} />
+      </div>
+      <div class="hidden overflow-hidden md:block">
+        <Picture src={mold} formats={['avif', 'webp']} widths={[400, 700]} sizes="33vw" alt="Technician in a respirator treating mold growth on an interior wall" class="photo photo-mono" pictureAttributes={{ class: 'contents' }} />
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="what-title" class="section">
+    <div class="frame grid-12 gap-y-10">
+      <h2 id="what-title" class="col-span-12 text-lg lg:col-span-4" data-reveal>What we do</h2>
+      <div class="prose-ndb col-span-12 lg:col-span-8 lg:col-start-5 xl:col-span-6 xl:col-start-6" data-reveal style="--i:1">
+        <p>We handle property damage from the first call to the final repair. When water, fire, a storm or mold damages a building, we make it safe, stop the damage from spreading, and then clean, repair and rebuild the affected areas.</p>
+        <p>Our work covers <a href="/services/water-damage-restoration">water damage restoration</a>, <a href="/services/water-extraction">water extraction</a> and <a href="/services/structural-drying">structural drying</a>, <a href="/services/fire-damage-restoration">fire and smoke damage</a>, <a href="/services/mold-remediation">mold remediation</a> and <a href="/services/storm-damage-restoration">storm damage</a>, for both <a href="/services/residential-restoration">homes</a> and <a href="/services/commercial-restoration">businesses</a>.</p>
+        <p>Alongside restoration, we offer construction services such as remodeling, renovations and structural repairs, as well as tree services.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="how-title" class="bg-concrete">
+    <div class="frame py-[var(--section)]">
+      <h2 id="how-title" class="text-lg" data-reveal>How we work</h2>
+      <ul class="mt-12 grid gap-x-10 gap-y-12 md:grid-cols-2">
+        {principles.map((p, i) => (
+          <li data-reveal style={`--i:${i % 2}`}>
+            <h3 class="text-md">{p.title}</h3>
+            <p class="mt-3 max-w-[52ch]">{p.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="facts-title" class="section">
+    <div class="frame grid-12 gap-y-10">
+      <h2 id="facts-title" class="col-span-12 text-lg lg:col-span-4">Company details</h2>
+      <dl class="col-span-12 grid gap-1.5 sm:grid-cols-2 lg:col-span-8 lg:col-start-5 xl:col-start-6">
+        {[
+          ['Business name', site.legalName],
+          ['Based in', 'Atlanta, Georgia'],
+          ['Serving', site.areaServed],
+          ['Availability', 'Emergency line 24/7'],
+        ].map(([k, v]) => (
+          <div class="bg-concrete px-6 py-5"><dt class="text-ink-soft">{k}</dt><dd class="mt-1 font-semibold">{v}</dd></div>
+        ))}
+        <div class="bg-concrete px-6 py-5"><dt class="text-ink-soft">Phone</dt><dd class="mt-1 font-semibold"><a class="link" href={site.phone.href} data-location="about_details">{site.phone.display}</a></dd></div>
+        <div class="bg-concrete px-6 py-5"><dt class="text-ink-soft">Email</dt><dd class="mt-1 break-all font-semibold"><a class="link" href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+      </dl>
+      <div class="col-span-12 lg:col-span-8 lg:col-start-5 xl:col-start-6">
+        <a href="/contact" class="link-arrow text-navy"><span>Contact us</span><Icon name="arrow" size={18} /></a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

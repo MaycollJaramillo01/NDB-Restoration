@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { services, getService, type Service } from '../../data/services';
+import { site } from '../../config/site';
+import { breadcrumbs } from '../../lib/schema';
+
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }];
+const groups = [
+  { title: 'By type of damage', slugs: ['water-damage-restoration', 'fire-damage-restoration', 'mold-remediation', 'storm-damage-restoration'] },
+  { title: 'Water mitigation', slugs: ['water-extraction', 'structural-drying'] },
+  { title: 'By property', slugs: ['residential-restoration', 'commercial-restoration'] },
+].map((g) => ({ ...g, items: g.slugs.map(getService) as Service[] }));
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: services.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.url}/services/${s.slug}`, name: s.name })),
+};
+---
+<BaseLayout
+  title="Restoration Services in Atlanta, GA | NDB Restoration"
+  description="Water damage, fire damage, mold remediation, storm damage, water extraction and structural drying for homes and businesses in Atlanta, GA. Call (404) 369-7787, 24/7."
+  schema={[breadcrumbs(crumbs), itemList]}
+>
+  <section class="frame grid-12 gap-y-6 pb-16 pt-10 lg:pb-24 lg:pt-16" aria-labelledby="page-title">
+    <div class="col-span-12 lg:col-span-8 lg:col-start-5 xl:col-start-6">
+      <Breadcrumbs items={crumbs} />
+      <h1 id="page-title" class="mt-6 text-xl">Restoration services</h1>
+      <p class="mt-6 max-w-[46ch] text-lead">Water, fire, mold and storm damage for homes and businesses in Atlanta, from the emergency response to the final repairs.</p>
+    </div>
+  </section>
+
+  {groups.map((g, gi) => (
+    <section class:list={['py-[clamp(3rem,2rem+3vw,5rem)]', gi % 2 === 0 ? 'bg-concrete' : '']} aria-labelledby={`group-${gi}`}>
+      <div class="frame grid-12 gap-y-8">
+        <h2 id={`group-${gi}`} class="col-span-12 text-md text-ink-soft lg:col-span-4">{g.title}</h2>
+        <ul class="col-span-12 lg:col-span-8 lg:col-start-5 xl:col-start-6">
+          {g.items.map((s) => (
+            <li class="svc-line">
+              <a href={`/services/${s.slug}`} class="grid grid-cols-[5rem_minmax(0,1fr)] items-center gap-5 py-5 no-underline sm:grid-cols-[7rem_minmax(0,1fr)_auto] sm:gap-8">
+                <span class="block aspect-square overflow-hidden">
+                  <Image src={s.hero.src} alt="" widths={[160, 240]} sizes="7rem" class:list={['photo', s.hero.mono && 'photo-mono']} />
+                </span>
+                <span>
+                  <span class="display block text-md">{s.name}</span>
+                  <span class="mt-1 block text-ink-soft">{s.summary}</span>
+                </span>
+                <Icon name="arrow" size={28} class="arrow hidden text-navy sm:block" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .svc-line img { transition: transform 600ms var(--ease-out); }
+  .svc-line a:hover img { transform: scale(1.08); }
+  .svc-line a:hover .display { color: var(--color-navy); }
+  .svc-line .arrow { transition: transform var(--duration-base) var(--ease-out); }
+  .svc-line a:hover .arrow { transform: translateX(6px); }
+</style>

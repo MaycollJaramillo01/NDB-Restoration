@@ -1,0 +1,4 @@
+# Real 301s for URLs of the previous site (Netlify syntax; "!" overrides the fallback pages Astro generates). See README for other hosts.
+/services/mold-damage-restoration   /services/mold-remediation           301!
+/services/tree-services             /services/storm-damage-restoration   301!
+/services/other-service-restoration /services/residential-restoration    301!

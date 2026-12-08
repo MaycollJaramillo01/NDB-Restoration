@@ -1,0 +1,197 @@
+---
+// Request-assistance form. Posts to PUBLIC_FORM_ENDPOINT (Formspree, Web3Forms, a CRM webhook
+// or your own API: any endpoint that accepts multipart form data and answers 2xx on success).
+// Success is shown only after a real 2xx response. With no endpoint configured, the form says so
+// and points to the phone line instead of pretending to send.
+import { integrations, site } from '../config/site';
+interface Props { id?: string; service?: string; dark?: boolean }
+const { id = 'request', service = '', dark = false } = Astro.props;
+const damageTypes = ['Water damage', 'Fire or smoke damage', 'Mold', 'Storm damage', 'Flooding', 'Other or not sure'];
+const preset: Record<string, string> = {
+  'water-damage-restoration': 'Water damage', 'water-extraction': 'Water damage', 'structural-drying': 'Water damage',
+  'fire-damage-restoration': 'Fire or smoke damage', 'mold-remediation': 'Mold', 'storm-damage-restoration': 'Storm damage',
+};
+const selected = preset[service] ?? '';
+const endpoint = integrations.formEndpoint;
+---
+<form
+  id={`${id}-form`}
+  class:list={['lead-form', dark && 'on-dark']}
+  action={endpoint || undefined}
+  method="post"
+  novalidate
+  data-endpoint={endpoint}
+  data-service={service}
+>
+  <div class="error-summary mb-8 hidden bg-[#fbe9e1] p-5 text-ink" tabindex="-1" role="alert">
+    <p class="font-semibold">Please check the highlighted fields:</p>
+    <ul class="mt-2 list-disc pl-5"></ul>
+  </div>
+
+  <div class="grid gap-x-6 gap-y-6 sm:grid-cols-2">
+    <div class="field">
+      <label for={`${id}-name`}>Full name</label>
+      <input id={`${id}-name`} name="name" type="text" autocomplete="name" required minlength="2" data-msg="Enter your full name." />
+      <p class="error" id={`${id}-name-error`}></p>
+    </div>
+    <div class="field">
+      <label for={`${id}-phone`}>Phone number</label>
+      <input id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9()+.\- ]{10,}" data-msg="Enter a phone number with area code, for example (404) 555-0123." />
+      <p class="error" id={`${id}-phone-error`}></p>
+    </div>
+    <div class="field">
+      <label for={`${id}-email`}>Email address <span class="optional">(optional)</span></label>
+      <input id={`${id}-email`} name="email" type="email" autocomplete="email" data-msg="Enter an email address like name@example.com." />
+      <p class="error" id={`${id}-email-error`}></p>
+    </div>
+    <div class="field">
+      <label for={`${id}-zip`}>Property ZIP code</label>
+      <input id={`${id}-zip`} name="zip" type="text" autocomplete="postal-code" inputmode="numeric" required pattern="\d{5}" maxlength="5" data-msg="Enter the 5-digit ZIP code of the property." />
+      <p class="error" id={`${id}-zip-error`}></p>
+    </div>
+    <div class="field">
+      <label for={`${id}-damage`}>Type of damage</label>
+      <select id={`${id}-damage`} name="damage_type" required data-msg="Choose the type of damage.">
+        <option value="" selected={!selected}>Choose one</option>
+        {damageTypes.map((d) => <option value={d} selected={d === selected}>{d}</option>)}
+      </select>
+      <p class="error" id={`${id}-damage-error`}></p>
+    </div>
+    <fieldset class="field">
+      <legend>Property type</legend>
+      <div class="mt-2 flex flex-wrap gap-x-6 gap-y-2">
+        {['Home', 'Business', 'Other'].map((p, i) => (
+          <label class="radio"><input type="radio" name="property_type" value={p} required={i === 0} data-msg="Choose the property type." /> {p}</label>
+        ))}
+      </div>
+      <p class="error" id={`${id}-property-error`}></p>
+    </fieldset>
+    <div class="field sm:col-span-2">
+      <label for={`${id}-message`}>What happened? <span class="optional">(optional)</span></label>
+      <textarea id={`${id}-message`} name="message" rows="4" maxlength="2000"></textarea>
+    </div>
+  </div>
+
+  <!-- Spam traps: a field people never see, and a minimum fill time. -->
+  <div class="hidden" aria-hidden="true">
+    <label for={`${id}-website`}>Leave this field empty</label>
+    <input id={`${id}-website`} name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <input type="hidden" name="service_page" value={service} />
+  <input type="hidden" name="_subject" value="New assistance request from ndbrestoration.com" />
+
+  <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+    <button type="submit" class="btn btn-signal sm:min-w-[14rem]">Request assistance</button>
+    <p class="text-sm opacity-90">For an emergency, call <a href={site.phone.href} class="link" data-location="form">{site.phone.display}</a>, 24/7.</p>
+  </div>
+  <div class="form-status mt-6" role="status" aria-live="polite"></div>
+</form>
+
+<style>
+  .lead-form .field { display: flex; flex-direction: column; min-width: 0; }
+  .lead-form label, .lead-form legend { font-weight: 650; }
+  .lead-form .optional { font-weight: 400; opacity: 0.8; }
+  .lead-form input:not([type="radio"]), .lead-form select, .lead-form textarea {
+    margin-top: 0.5rem; width: 100%; min-height: 3.25rem; padding: 0.75rem 0.875rem;
+    background: #fff; color: var(--color-ink); border: 2px solid #8794a1; border-radius: 0;
+    font: inherit; transition: border-color var(--duration-fast) var(--ease-out);
+  }
+  .lead-form textarea { min-height: 7.5rem; resize: vertical; }
+  .lead-form input:focus-visible, .lead-form select:focus-visible, .lead-form textarea:focus-visible { border-color: var(--color-navy); outline-offset: 1px; }
+  .lead-form .radio { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-weight: 400; cursor: pointer; }
+  .lead-form .radio input { width: 1.25rem; height: 1.25rem; accent-color: var(--color-navy); }
+  .lead-form [aria-invalid="true"] { border-color: #b3261e !important; }
+  .lead-form .error { margin-top: 0.375rem; color: #b3261e; font-size: 0.9375rem; font-weight: 600; }
+  .lead-form .error:empty { display: none; }
+  .lead-form.on-dark .error { color: #ffb4a8; }
+  .lead-form.on-dark .radio input { accent-color: #fff; }
+  .lead-form button[aria-busy="true"] { opacity: 0.75; cursor: progress; }
+</style>
+
+<script>
+  const PHONE = '(404) 369-7787';
+  document.querySelectorAll<HTMLFormElement>('form.lead-form').forEach((form) => {
+    const startedAt = Date.now();
+    let started = false;
+    const status = form.querySelector<HTMLElement>('.form-status')!;
+    const summary = form.querySelector<HTMLElement>('.error-summary')!;
+    const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input[required], select[required], input[type="email"]'));
+
+    const errorEl = (f: HTMLInputElement | HTMLSelectElement) =>
+      f.type === 'radio' ? form.querySelector<HTMLElement>('[id$="-property-error"]')! : document.getElementById(`${f.id}-error`)!;
+
+    function check(f: HTMLInputElement | HTMLSelectElement) {
+      let valid: boolean;
+      if (f.type === 'radio') valid = !!form.querySelector('input[name="property_type"]:checked');
+      else valid = f.checkValidity();
+      const err = errorEl(f);
+      const targets = f.type === 'radio' ? Array.from(form.querySelectorAll<HTMLInputElement>('input[name="property_type"]')) : [f];
+      targets.forEach((t) => {
+        t.setAttribute('aria-invalid', String(!valid));
+        if (!valid) t.setAttribute('aria-describedby', err.id); else t.removeAttribute('aria-describedby');
+      });
+      err.textContent = valid ? '' : f.dataset.msg || 'Check this field.';
+      return valid;
+    }
+
+    form.addEventListener('focusin', () => {
+      if (!started) { started = true; (window as any).ndbTrack?.('form_start', { form_id: form.id, service_page: form.dataset.service || undefined }); }
+    });
+    fields.forEach((f) => {
+      // Validate on blur; once a field shows an error, re-validate as the user types.
+      f.addEventListener('blur', () => { if (f.value || f.type === 'radio') check(f); });
+      f.addEventListener('input', () => { if (f.getAttribute('aria-invalid') === 'true') check(f); });
+      f.addEventListener('change', () => { if (f.type === 'radio' || f.tagName === 'SELECT') check(f); });
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.textContent = '';
+      const seen = new Set<string>();
+      const invalid = fields.filter((f) => { if (f.type === 'radio') { if (seen.has(f.name)) return false; seen.add(f.name); } return !check(f); });
+      const list = summary.querySelector('ul')!;
+      list.innerHTML = '';
+      if (invalid.length) {
+        invalid.forEach((f) => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = `#${f.id || f.name}`; a.className = 'underline';
+          a.textContent = errorEl(f).textContent || '';
+          a.addEventListener('click', (ev) => { ev.preventDefault(); f.focus(); });
+          li.append(a); list.append(li);
+        });
+        summary.classList.remove('hidden');
+        summary.focus();
+        return;
+      }
+      summary.classList.add('hidden');
+
+      const data = new FormData(form);
+      if (data.get('_gotcha') || Date.now() - startedAt < 3000) {
+        status.innerHTML = `<p class="font-semibold">Something went wrong. Please call us at <a class="link" href="tel:+14043697787">${PHONE}</a>.</p>`;
+        return;
+      }
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) {
+        status.innerHTML = `<p class="font-semibold">Online requests are not connected yet, so this form could not be sent. Please call <a class="link" href="tel:+14043697787">${PHONE}</a> or email <a class="link" href="mailto:ndbrestorationga@gmail.com">ndbrestorationga@gmail.com</a>.</p>`;
+        return;
+      }
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      button.setAttribute('aria-busy', 'true'); button.disabled = true; button.textContent = 'Sending…';
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+        (window as any).ndbTrack?.('form_submit_success', { form_id: form.id, damage_type: data.get('damage_type'), property_type: data.get('property_type') });
+        const name = String(data.get('name') || '').split(' ')[0];
+        form.reset();
+        status.innerHTML = `<div class="bg-concrete p-5 text-ink"><p class="display text-md">Request received${name ? `, ${name.replace(/[<>&"]/g, '')}` : ''}.</p><p class="mt-2">We will contact you at the number you gave us. If the damage is getting worse, call <a class="link" href="tel:+14043697787">${PHONE}</a> now.</p></div>`;
+        status.querySelector('div')?.setAttribute('tabindex', '-1');
+        status.querySelector<HTMLElement>('div')?.focus();
+      } catch {
+        status.innerHTML = `<p class="font-semibold">Your request could not be sent. Please try again, or call <a class="link" href="tel:+14043697787">${PHONE}</a>.</p>`;
+      } finally {
+        button.removeAttribute('aria-busy'); button.disabled = false; button.textContent = 'Request assistance';
+      }
+    });
+  });
+</script>

@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../config/site';
+---
+<BaseLayout title="Page not found | NDB Restoration" description="The page you were looking for could not be found." noindex>
+  <section class="frame grid-12 gap-y-8 py-[var(--section)]" aria-labelledby="page-title">
+    <div class="col-span-12 lg:col-span-8 lg:col-start-5 xl:col-start-6">
+      <h1 id="page-title" class="text-xl">Page not found</h1>
+      <p class="mt-6 max-w-[44ch] text-lead">The page may have moved. If you need help with property damage, call us now, any time.</p>
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+        <a href={site.phone.href} class="btn btn-signal" data-event="emergency_call_click" data-location="404"><Icon name="phone" size={18} /> Call {site.phone.display}</a>
+        <a href="/services" class="btn btn-navy">See our services</a>
+        <a href="/" class="btn bg-concrete">Home page</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

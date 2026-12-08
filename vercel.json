@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/services/mold-damage-restoration", "destination": "/services/mold-remediation", "permanent": true },
+    { "source": "/services/tree-services", "destination": "/services/storm-damage-restoration", "permanent": true },
+    { "source": "/services/other-service-restoration", "destination": "/services/residential-restoration", "permanent": true }
+  ]
+}

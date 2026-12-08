@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import logoFull from '../assets/images/logo-full.png';
+import { site, nav, legalNav } from '../config/site';
+import { services } from '../data/services';
+const year = new Date().getFullYear();
+---
+<footer class="on-dark bg-navy-night text-white" aria-labelledby="footer-name">
+  <div class="frame pt-[clamp(4rem,2rem+6vw,8rem)]">
+    <p id="footer-name" class="display leading-[0.85] tracking-[-0.03em] text-[clamp(3.25rem,1rem+10.6vw,12.5rem)]" aria-label="NDB Restoration">NDB Restoration</p>
+
+    <div class="grid-12 mt-[clamp(3rem,2rem+3vw,4.5rem)] gap-y-12">
+      <div class="col-span-12 md:col-span-6 lg:col-span-5">
+        <ul class="space-y-2">
+          <li><a href={site.phone.href} class="link-arrow display text-md" data-event="emergency_call_click" data-location="footer"><span>{site.phone.display}</span></a></li>
+          <li><a href={`mailto:${site.email}`} class="link-arrow break-all text-lead font-semibold"><span>{site.email}</span></a></li>
+        </ul>
+        <p class="mt-8 max-w-[38ch] text-on-dark-soft">
+          {site.legalName} restores homes and businesses after water, fire, mold and storm damage. {site.availability}. Serving {site.areaServed}.
+        </p>
+        <div class="mt-8 flex items-end gap-6">
+          <div class="bg-paper p-3">
+            <Image src={logoFull} alt="NDB Restoration Services logo" width={84} height={173} class="h-auto w-[84px]" />
+          </div>
+          <ul class="space-y-2">
+            {site.social.map((s) => (
+              <li><a href={s.href} class="link-arrow" rel="noopener" target="_blank"><Icon name="instagram" size={20} /><span>{s.label}</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <nav aria-label="Services" class="col-span-12 sm:col-span-6 md:col-span-6 lg:col-span-3 lg:col-start-7">
+        <p class="font-semibold text-on-dark-soft">Services</p>
+        <ul class="mt-3 space-y-1.5">
+          {services.map((s) => (<li><a href={`/services/${s.slug}`} class="link-arrow"><span>{s.name}</span></a></li>))}
+        </ul>
+      </nav>
+      <nav aria-label="Company" class="col-span-12 sm:col-span-6 lg:col-span-3">
+        <p class="font-semibold text-on-dark-soft">Company</p>
+        <ul class="mt-3 space-y-1.5">
+          <li><a href="/" class="link-arrow"><span>Home</span></a></li>
+          {nav.map((n) => (<li><a href={n.href} class="link-arrow"><span>{n.label}</span></a></li>))}
+        </ul>
+        <p class="mt-8 font-semibold text-on-dark-soft">Availability</p>
+        <p class="mt-2">Emergency line open 24/7</p>
+        <p class="mt-6 font-semibold text-on-dark-soft">Service area</p>
+        <p class="mt-2"><a href="/service-areas" class="link-arrow"><span>Atlanta, GA and nearby communities</span></a></p>
+      </nav>
+    </div>
+
+    <p class="credits mt-16 max-w-[110ch] text-sm text-on-dark-soft">
+      Pictures of Atlanta:
+      <a class="underline" href="https://commons.wikimedia.org/wiki/File:2009_Atlanta_Floods_(15263893466).jpg">“2009 Atlanta Floods”</a> by U.S. Geological Survey, public domain;
+      <a class="underline" href="https://commons.wikimedia.org/wiki/File:FEMA_-_42305_-_Flood_Water_Being_Pumped_from_Atlanta_Waste_Water_Building.jpg">“Flood Water Being Pumped from Atlanta Waste Water Building”</a> by George Armstrong / FEMA, public domain;
+      <a class="underline" href="https://commons.wikimedia.org/w/index.php?curid=4143450">“Atlanta Skyline from Buckhead”</a> by Chuck Koehler, <a class="underline" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>;
+      <a class="underline" href="https://commons.wikimedia.org/wiki/File:GA_Atlanta_247678_1895_125000_geo_(TIF).tif">Atlanta sheet, 1895</a> by USGS, public domain. All via Wikimedia Commons.
+    </p>
+
+    <div class="mt-10 flex flex-col gap-4 py-8 text-sm text-on-dark-soft sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {site.legalName}. All rights reserved.</p>
+      <ul class="flex flex-wrap gap-x-6 gap-y-2">
+        {legalNav.map((l) => (<li><a href={l.href} class="link-arrow"><span>{l.label}</span></a></li>))}
+        <li><a href="#top" class="link-arrow"><span>Back to top</span></a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-call-bar fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 gap-px bg-navy-night md:hidden" role="region" aria-label="Quick contact">
+  <a href={site.phone.href} class="btn btn-signal min-h-[4.25rem]" data-event="emergency_call_click" data-location="mobile_bar">
+    <Icon name="phone" size={20} /> Call 24/7
+  </a>
+  <a href="/contact#request" class="btn btn-navy min-h-[4.25rem]">Request help</a>
+</div>
+
+<style>
+  .mobile-call-bar { transition: transform var(--duration-base) var(--ease-out); }
+  .mobile-call-bar.is-tucked { transform: translateY(110%); }
+</style>
+
+<script>
+  // When the page already shows its own call tile on screen (home hero), tuck the bar away
+  // so the same action is never stacked twice; it returns as soon as that tile leaves view.
+  const bar = document.querySelector<HTMLElement>('.mobile-call-bar');
+  const anchor = document.querySelector('[data-call-anchor]');
+  if (bar && anchor && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => {
+      bar.classList.toggle('is-tucked', e.isIntersecting);
+      bar.inert = e.isIntersecting;
+    }, { threshold: 0.5 }).observe(anchor);
+  }
+</script>

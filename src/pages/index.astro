@@ -1,0 +1,268 @@
+---
+import { Picture, Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import FirstHourGuide from '../components/FirstHourGuide.astro';
+import ProcessDiagram from '../components/ProcessDiagram.astro';
+import AtlantaMap from '../components/AtlantaMap.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../config/site';
+import { featuredServices, services } from '../data/services';
+import { homeFaqs } from '../data/guidance';
+import { faqSchema } from '../lib/schema';
+import fire from '../assets/images/fire-inspection.jpg';
+import flood from '../assets/images/atlanta-flood-2009.jpg';
+import storm from '../assets/images/storm-structure.jpg';
+import kitchen from '../assets/images/kitchen-finished.jpg';
+import skyline from '../assets/images/atlanta-skyline.jpg';
+
+const secondary = services.filter((s) => !s.featured);
+const coverage = [
+  { kind: 'Damage', items: ['Water', 'Fire and smoke', 'Mold', 'Storms and flooding'] },
+  { kind: 'Properties', items: ['Homes', 'Businesses'] },
+  { kind: 'Response', items: ['Emergency line 24/7', 'Experienced technicians', 'Cleanup through repairs'] },
+  { kind: 'Area', items: ['Atlanta, Georgia', 'Nearby communities'] },
+];
+const process = [
+  { title: 'Contact our team', text: `Call ${site.phone.display} at any hour, or send a request online. Tell us what happened, where the property is and whether anyone is at risk.` },
+  { title: 'Property assessment', text: 'We inspect the damage, find how far water, smoke or moisture has spread, and explain what needs to happen and why.' },
+  { title: 'Damage mitigation', text: 'We stop the damage from getting worse: removing water, drying the structure, containing mold or securing openings.' },
+  { title: 'Restoration & recovery', text: 'We clean, repair and rebuild the affected areas so the property can be lived in or opened for business again.' },
+];
+---
+<BaseLayout
+  title="NDB Restoration | Water, Fire, Mold & Storm Damage Restoration in Atlanta, GA"
+  description="Property damage restoration in Atlanta, GA. Water, fire, mold and storm damage for homes and businesses, from the emergency to the final repairs. Call (404) 369-7787, 24/7."
+  schema={[faqSchema(homeFaqs)]}
+>
+  <!-- Hero: a two-by-two board of filled tiles. -->
+  <section aria-labelledby="hero-title" class="frame pb-2">
+    <div class="board grid gap-2">
+      <div class="t-title flex flex-col justify-end bg-concrete p-5 sm:p-8 lg:p-12">
+        <h1 id="hero-title" class="hero-title">
+          <span class="block">Restoring properties.</span>{" "}
+          <span class="block">Rebuilding peace of mind.</span>
+        </h1>
+        <p class="mt-6 max-w-[40ch] text-lead">
+          Water, fire, mold and storm damage restoration for homes and businesses in Atlanta, Georgia.
+        </p>
+        <a href="/services" class="link-arrow mt-6 self-start text-navy"><span>Explore our services</span><Icon name="arrow" size={18} /></a>
+      </div>
+      <div class="t-photo-a relative overflow-hidden bg-concrete-2">
+        <Picture src={fire} formats={['avif', 'webp']} widths={[640, 960, 1280, 1536]} sizes="(min-width: 1024px) 34vw, 100vw" alt="Two restoration technicians in respirators inspecting a smoke-damaged wall with a thermal reader" loading="eager" fetchpriority="high" class="photo photo-mono" pictureAttributes={{ class: 'contents' }} />
+      </div>
+      <figure class="t-photo-b relative overflow-hidden bg-concrete-2">
+        <Picture src={flood} formats={['avif', 'webp']} widths={[640, 960, 1280]} sizes="(min-width: 1024px) 34vw, 100vw" alt="Floodwater covering an Atlanta interstate during the September 2009 floods, with a survey boat in the foreground" class="photo photo-mono" pictureAttributes={{ class: 'contents' }} />
+        <figcaption class="absolute bottom-0 left-0 bg-navy-night px-3 py-1.5 text-sm text-white">Atlanta floods, September 2009</figcaption>
+      </figure>
+      <div class="t-pair grid gap-2 sm:grid-cols-2">
+        <div class="on-dark flex flex-col justify-between bg-navy-deep p-5 text-white sm:p-7">
+          <p class="text-lead">We handle the emergency first, then the repairs that put the property back in use.</p>
+          <a href="/about" class="link-arrow mt-6 self-start text-on-dark-soft hover:text-white"><span>About us</span><Icon name="arrow" size={16} /></a>
+        </div>
+        <a href={site.phone.href} data-call-anchor class="call-tile on-dark order-first flex flex-col justify-between bg-signal sm:order-none p-5 text-white no-underline sm:p-7" data-event="emergency_call_click" data-location="hero">
+          <span class="display text-lead">Call for emergency service, 24/7</span>
+          <span class="mt-6 flex items-end justify-between gap-3">
+            <span class="display text-md leading-none">{site.phone.display}</span>
+            <Icon name="phone" size={28} class="shrink-0" />
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- What we cover: plain names in columns. -->
+  <section aria-labelledby="cover-title" class="frame py-[clamp(4rem,2rem+5vw,7.5rem)]">
+    <div class="grid-12 gap-y-8">
+      <h2 id="cover-title" class="col-span-12 text-md lg:col-span-3" data-reveal>What we cover</h2>
+      <div class="cover-cols col-span-12 lg:col-span-9" data-reveal style="--i:1">
+        {coverage.map((c) => (
+          <ul class="mb-8 break-inside-avoid">
+            <li class="text-ink-soft">{c.kind}</li>
+            {c.items.map((i) => <li>{i}</li>)}
+          </ul>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Services: statement cell beside dark rows. -->
+  <section aria-labelledby="services-title" class="grid lg:grid-cols-2">
+    <div class="flex flex-col justify-between gap-16 bg-concrete px-[var(--gutter)] py-[clamp(3.5rem,2rem+5vw,7rem)] lg:min-h-[90svh]">
+      <h2 id="services-title" class="zigzag text-lg" data-reveal>
+        <span>Four kinds of damage.</span>{" "}
+        <span>One team to call.</span>
+      </h2>
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between" data-reveal style="--i:1">
+        <p class="max-w-[34ch]">Damage rarely stays in one category. A storm lets water in, and water left behind turns into mold. One team handles the whole job, from the first call to the final repair.</p>
+        <a href="/services" class="btn btn-navy shrink-0">All services <Icon name="arrow" size={18} /></a>
+      </div>
+    </div>
+    <div class="on-dark grid bg-navy-night text-white lg:grid-rows-[repeat(4,1fr)_auto]">
+      {featuredServices.map((s, i) => (
+        <article class:list={['svc-row grid grid-cols-[5.5rem_minmax(0,1fr)] gap-5 p-[var(--gutter)] sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:gap-7 lg:py-8', i % 2 ? 'bg-navy-row' : 'bg-navy-night']} data-reveal style={`--i:${i}`}>
+          <a href={`/services/${s.slug}`} class="svc-thumb block aspect-square overflow-hidden" tabindex="-1" aria-hidden="true">
+            <Image src={s.hero.src} alt="" widths={[200, 400]} sizes="(min-width: 640px) 8.5rem, 100vw" class="photo photo-mono" />
+          </a>
+          <div class="grid gap-3 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] xl:gap-8">
+            <div>
+              <h3 class="text-md">
+                <a href={`/services/${s.slug}`} class="link-arrow"><span>{s.name}</span><Icon name="arrow" size={20} /></a>
+              </h3>
+              <p class="mt-2 text-on-dark-soft">{s.summary}</p>
+            </div>
+            <p class="text-sm text-on-dark-soft xl:pt-2">{s.terms.join(', ')}</p>
+          </div>
+        </article>
+      ))}
+      <div class="bg-navy px-[var(--gutter)] py-6">
+        <p class="font-semibold">Also from NDB Restoration:</p>
+        <ul class="mt-2 flex flex-wrap gap-x-6 gap-y-2">
+          {secondary.map((s) => (<li><a href={`/services/${s.slug}`} class="link-arrow"><span>{s.name}</span></a></li>))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <FirstHourGuide />
+
+  <!-- About: wide photograph, colour tile with facts. -->
+  <section aria-labelledby="about-title" class="section pt-0">
+    <div class="frame">
+      <div class="grid-12">
+        <h2 id="about-title" class="col-span-12 text-lg lg:col-span-7" data-reveal>When damage happens, experience matters.</h2>
+        <p class="col-span-12 mt-6 max-w-[52ch] text-lead lg:col-span-6" data-reveal style="--i:1">
+          {site.legalName} restores homes and businesses in Atlanta after water, fire, mold and storm damage. We deal with the emergency first, then manage the cleanup and reconstruction until the property is back in use.
+        </p>
+      </div>
+      <div class="grid-12 mt-[4.5rem] gap-y-2">
+        <div class="col-span-12 lg:col-span-8">
+          <div class="shutter relative aspect-[4/3] overflow-hidden sm:aspect-[16/10]">
+            <Picture src={storm} formats={['avif', 'webp']} widths={[640, 960, 1280, 1536]} sizes="(min-width: 1024px) 64vw, 100vw" alt="Restoration crew in protective suits clearing debris beneath a damaged, open roof" class="photo photo-mono" pictureAttributes={{ class: 'contents' }} />
+          </div>
+          <p class="bg-paper pt-4 lg:hidden">Every loss is different. We look at the whole property, explain what we find and what we plan to do, and keep you informed until the work is finished.</p>
+        </div>
+        <div class="col-span-12 flex flex-col gap-2 lg:col-span-4">
+          <p class="hidden bg-concrete p-6 lg:block">Every loss is different. We look at the whole property, explain what we find and what we plan to do, and keep you informed until the work is finished.</p>
+          <ul class="on-dark display grid content-center gap-3 bg-navy p-6 text-md text-white sm:p-8 lg:flex-1">
+            <li>Based in Atlanta, GA</li>
+            <li>Emergency line open 24/7</li>
+            <li>Homes and businesses</li>
+            <li><a href={site.phone.href} class="underline decoration-2 underline-offset-4" data-location="about_facts">{site.phone.display}</a></li>
+          </ul>
+          <a href="/about" class="btn btn-navy justify-between">Learn about NDB Restoration <Icon name="arrow" size={18} /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ProcessDiagram
+    heading="How restoration works"
+    intro="Four stages, in plain terms. You will know what is happening at each one and what comes next."
+    steps={process}
+  />
+
+  <!-- Residential: a text page hanging from the axis, portrait photo in the margin. -->
+  <section aria-labelledby="homes-title" class="section">
+    <div class="frame grid-12 gap-y-10">
+      <div class="col-span-12 sm:col-span-6 lg:col-span-4" data-reveal>
+        <div class="aspect-[4/5] overflow-hidden">
+          <Image src={kitchen} alt="Finished kitchen with a dark island, white stone counters and a marble floor" widths={[420]} sizes="(min-width: 1024px) 30vw, 50vw" class="photo" />
+        </div>
+      </div>
+      <div class="col-span-12 lg:col-span-6 lg:col-start-6">
+        <h2 id="homes-title" class="text-lg" data-reveal>Restoration for homeowners</h2>
+        <p class="mt-6 max-w-[56ch] text-lead" data-reveal style="--i:1">When your home is damaged you need someone to make it safe, explain what is going on and get your family back to normal. One team handles the emergency, the cleanup and the repairs, so you are not coordinating several contractors.</p>
+        <ul class="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2" data-reveal style="--i:2">
+          <li class="bg-concrete px-4 py-3">Burst pipes and appliance leaks</li>
+          <li class="bg-concrete px-4 py-3">Kitchen and household fires</li>
+          <li class="bg-concrete px-4 py-3">Mold in bathrooms and crawl spaces</li>
+          <li class="bg-concrete px-4 py-3">Roof leaks after a storm</li>
+          <li class="bg-concrete px-4 py-3">Flooded basements</li>
+          <li class="bg-concrete px-4 py-3">Repairs and remodeling after a loss</li>
+        </ul>
+        <a href="/services/residential-restoration" class="link-arrow mt-8 text-navy" data-reveal style="--i:3"><span>Residential restoration</span><Icon name="arrow" size={18} /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Commercial: a full-bleed colour page with the city. -->
+  <section aria-labelledby="business-title" class="on-dark bg-navy-deep text-white">
+    <div class="grid lg:grid-cols-2">
+      <div class="px-[var(--gutter)] py-[clamp(4rem,2rem+6vw,8rem)] lg:pr-16">
+        <h2 id="business-title" class="text-lg" data-reveal>For businesses and property managers</h2>
+        <p class="mt-6 max-w-[50ch] text-lead" data-reveal style="--i:1">For a business, damage means lost time as well as repair costs. We plan the work with you around your operations and tenants, keep unaffected areas in use where it is safe, and keep you informed until the affected areas are back in service.</p>
+        <ul class="mt-8 space-y-2 text-on-dark-soft" data-reveal style="--i:2">
+          <li>Water damage from plumbing failures and roof leaks</li>
+          <li>Fire and smoke damage</li>
+          <li>Mold in commercial and multi-unit buildings</li>
+          <li>Storm damage to roofs, windows and building envelopes</li>
+        </ul>
+        <a href="/services/commercial-restoration" class="btn btn-light mt-10" data-reveal style="--i:3">Commercial restoration <Icon name="arrow" size={18} /></a>
+      </div>
+      <figure class="relative min-h-[50svh] overflow-hidden lg:min-h-0">
+        <Picture src={skyline} formats={['avif', 'webp']} widths={[640, 960, 1280, 1920]} sizes="(min-width: 1024px) 50vw, 100vw" alt="Downtown and Midtown Atlanta skyline at night seen from Buckhead" class="photo absolute inset-0" pictureAttributes={{ class: 'contents' }} />
+        <figcaption class="absolute bottom-[var(--gutter)] left-[var(--gutter)] bg-navy-night px-3 py-1.5 text-sm">Atlanta skyline. Photo: Chuck Koehler, CC BY 2.0</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Coverage: Atlanta. -->
+  <section aria-labelledby="area-title" class="section">
+    <div class="frame grid-12 gap-y-12">
+      <div class="col-span-12 lg:col-span-5">
+        <h2 id="area-title" class="text-lg" data-reveal>Professional restoration services in Atlanta, GA</h2>
+        <p class="mt-6 max-w-[48ch] text-lead" data-reveal style="--i:1">NDB Restoration is based in Atlanta and works for property owners in the city and nearby communities. If you are not sure whether your address is in our area, call and we will tell you.</p>
+        <dl class="mt-8 grid grid-cols-2 gap-6" data-reveal style="--i:2">
+          <div><dt class="text-ink-soft">Based in</dt><dd class="mt-1 font-semibold">Atlanta, Georgia</dd></div>
+          <div><dt class="text-ink-soft">Serving</dt><dd class="mt-1 font-semibold">Atlanta and nearby communities</dd></div>
+        </dl>
+        <div class="mt-10 flex flex-col gap-3 sm:flex-row" data-reveal style="--i:3">
+          <a href={site.phone.href} class="btn btn-signal" data-event="emergency_call_click" data-location="service_area"><Icon name="phone" size={18} /> Check your address</a>
+          <a href="/service-areas" class="btn btn-navy">Service area details</a>
+        </div>
+      </div>
+      <AtlantaMap class="col-span-12 lg:col-span-7 lg:col-start-6" />
+    </div>
+  </section>
+
+  <Faq faqs={homeFaqs} />
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .board { grid-template-areas: "title" "pair" "a" "b"; }
+  .t-title { grid-area: title; }
+  .t-photo-a { grid-area: a; aspect-ratio: 4 / 3; }
+  .t-photo-b { grid-area: b; aspect-ratio: 4 / 3; }
+  .t-pair { grid-area: pair; }
+  .t-pair > * { min-height: 9rem; }
+  @media (min-width: 640px) { .t-pair > * { min-height: 11rem; } }
+  .hero-title { font-size: clamp(1.875rem, 0.6rem + 5.6vw, 5rem); line-height: 1; letter-spacing: -0.02em; }
+  @media (min-width: 1024px) {
+    .board {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: minmax(0, 1.15fr) minmax(0, 1fr);
+      grid-template-areas:
+        "title title title title title title title title a a a a"
+        "b b b b b pair pair pair pair pair pair pair";
+      height: clamp(640px, calc(100svh - var(--header-h) - 2.5rem - 0.5rem), 920px);
+    }
+    .t-photo-a, .t-photo-b { aspect-ratio: auto; }
+    .hero-title { font-size: clamp(3rem, 0.4rem + 4.4vw, 5rem); }
+  }
+  .call-tile { transition: background-color var(--duration-fast) var(--ease-out); }
+  .call-tile:hover { background: var(--color-signal-hover); }
+  .call-tile svg { transition: transform var(--duration-base) var(--ease-out); }
+  .call-tile:hover svg { transform: rotate(-12deg) scale(1.08); }
+
+  .cover-cols { columns: 2; column-gap: 2rem; font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem); line-height: 1.5; }
+  @media (min-width: 768px) { .cover-cols { columns: 4; } }
+
+  .zigzag span { display: block; }
+  .zigzag span:nth-child(2) { text-align: right; }
+
+  .svc-thumb img { transition: transform 700ms var(--ease-out); }
+  .svc-row:hover .svc-thumb img { transform: scale(1.06); }
+</style>

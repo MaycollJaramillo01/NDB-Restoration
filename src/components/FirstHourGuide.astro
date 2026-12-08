@@ -1,0 +1,113 @@
+---
+// The page's live element: choose what happened, read the first steps and what to tell us.
+// Without script every panel shows in sequence; with script it becomes an ARIA tab set.
+import Icon from './Icon.astro';
+import { firstHour, guidanceSources } from '../data/guidance';
+import { site } from '../config/site';
+---
+<section class="section" aria-labelledby="guide-title" id="first-steps">
+  <div class="frame">
+    <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+      <h2 id="guide-title" class="text-lg" data-reveal>
+        <span class="block text-ink-soft">Damage just happened?</span>
+        <span class="block">Here is what to do first.</span>
+      </h2>
+      <a href={site.phone.href} class="btn btn-signal w-full md:w-auto" data-event="emergency_call_click" data-location="first_steps" data-reveal style="--i:1">
+        <Icon name="phone" size={18} /> Call {site.phone.display}
+      </a>
+    </div>
+
+    <div class="guide mt-14 grid gap-6 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-10">
+      <div class="tabs" role="tablist" aria-label="Type of damage" aria-orientation="vertical">
+        {firstHour.map((g, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${g.id}`}
+            aria-controls={`panel-${g.id}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            class="tab"
+          >
+            <span class="display text-md">{g.label}</span>
+          </button>
+        ))}
+      </div>
+
+      <div>
+        {firstHour.map((g, i) => (
+          <div class="panel" id={`panel-${g.id}`} role="tabpanel" aria-labelledby={`tab-${g.id}`} data-index={i}>
+            <h3 class="text-md">{g.heading}</h3>
+            <ol class="mt-5 space-y-1">
+              {g.steps.map((s) => (
+                <li class="band grid gap-1 px-5 py-4 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] sm:gap-8 sm:px-6">
+                  <span class="text-base font-semibold">{s.title}</span>
+                  <span class="text-ink-soft">{s.note}</span>
+                </li>
+              ))}
+            </ol>
+            <div class="mt-6 grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start sm:gap-10">
+              <p><span class="font-semibold">When you call, tell us:</span> {g.tell}</p>
+              <a href={`/services/${g.service}`} class="link-arrow text-navy"><span>About this service</span><Icon name="arrow" size={18} /></a>
+            </div>
+          </div>
+        ))}
+        <p class="mt-10 text-sm text-ink-soft">
+          General safety guidance based on:
+          {guidanceSources.map((s, i) => (<><a href={s.href} class="underline underline-offset-2" rel="noopener">{s.label}</a>{i < guidanceSources.length - 1 ? '; ' : '.'}</>))}
+          If anyone is in danger, call 911 first.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .band:nth-child(odd) { background: var(--color-concrete); }
+  .band:nth-child(even) { background: var(--color-concrete-2); }
+  .panel + .panel { margin-top: 3.5rem; }
+  .tabs { display: none; }
+  .guide.is-live .tabs { display: grid; gap: 6px; align-content: start; }
+  .tab {
+    display: flex; align-items: center; min-height: 4.25rem; padding: 0 1.25rem; text-align: left;
+    background: var(--color-concrete); color: var(--color-ink); cursor: pointer;
+    transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  }
+  .tab:hover { background: var(--color-concrete-2); }
+  .tab[aria-selected="true"] { background: var(--color-navy-deep); color: #fff; }
+  .guide.is-live .panel + .panel { margin-top: 0; }
+  .guide.is-live .panel[hidden] { display: none; }
+  .guide.is-live .panel:not([hidden]) { animation: panel-in var(--duration-base) var(--ease-out); }
+  @keyframes panel-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 767px) {
+    .guide.is-live .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: sticky; top: 0; z-index: 5; background: var(--color-paper); padding-block: 0.5rem; }
+    .guide.is-live .tab { justify-content: center; padding: 0 0.25rem; min-height: 3.5rem; }
+    .guide.is-live .tab .display { font-size: 1.25rem; }
+  }
+</style>
+
+<script>
+  const guide = document.querySelector<HTMLElement>('.guide');
+  if (guide) {
+    const tabs = Array.from(guide.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(guide.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+    const select = (i: number, focus = false) => {
+      tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1; });
+      panels.forEach((p, j) => { p.hidden = i !== j; });
+      if (focus) tabs[i].focus();
+    };
+    guide.classList.add('is-live');
+    select(0);
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('keydown', (e) => {
+        const n = tabs.length;
+        const k = e.key;
+        if (k === 'ArrowDown' || k === 'ArrowRight') { e.preventDefault(); select((i + 1) % n, true); }
+        else if (k === 'ArrowUp' || k === 'ArrowLeft') { e.preventDefault(); select((i - 1 + n) % n, true); }
+        else if (k === 'Home') { e.preventDefault(); select(0, true); }
+        else if (k === 'End') { e.preventDefault(); select(n - 1, true); }
+      });
+    });
+  }
+</script>

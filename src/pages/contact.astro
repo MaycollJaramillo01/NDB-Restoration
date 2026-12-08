@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { site } from '../config/site';
+import { breadcrumbs, BUSINESS_ID } from '../lib/schema';
+
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }];
+const contactSchema = { '@context': 'https://schema.org', '@type': 'ContactPage', url: `${site.url}/contact`, about: { '@id': BUSINESS_ID } };
+---
+<BaseLayout
+  title="Contact NDB Restoration | 24/7 Emergency Line (404) 369-7787"
+  description="Contact NDB Restoration in Atlanta, GA. Call (404) 369-7787 for 24/7 emergency restoration, email ndbrestorationga@gmail.com, or request assistance online."
+  schema={[breadcrumbs(crumbs), contactSchema]}
+>
+  <section aria-labelledby="page-title" class="frame grid-12 gap-y-12 pb-[var(--section)] pt-10 lg:pt-16">
+    <div class="col-span-12 lg:col-span-5">
+      <Breadcrumbs items={crumbs} />
+      <h1 id="page-title" class="mt-6 text-xl">Contact us</h1>
+      <p class="mt-6 max-w-[40ch] text-lead">For an emergency, call. Our line is available 24 hours a day, 7 days a week.</p>
+
+      <a href={site.phone.href} class="call-block on-dark mt-10 flex items-center justify-between gap-6 bg-signal p-6 text-white no-underline sm:p-8" data-event="emergency_call_click" data-location="contact_page">
+        <span>
+          <span class="display block text-lg">{site.phone.display}</span>
+          <span class="mt-2 block font-semibold">Emergency line, open 24/7</span>
+        </span>
+        <Icon name="phone" size={32} />
+      </a>
+
+      <dl class="mt-10 space-y-6">
+        <div><dt class="text-ink-soft">Email</dt><dd class="mt-1 break-all font-semibold"><a class="link" href={`mailto:${site.email}`} data-location="contact_page">{site.email}</a></dd></div>
+        <div><dt class="text-ink-soft">Service area</dt><dd class="mt-1 font-semibold"><a class="link" href="/service-areas">Atlanta, GA and nearby communities</a></dd></div>
+        <div><dt class="text-ink-soft">Business</dt><dd class="mt-1 font-semibold">{site.legalName}</dd></div>
+        {site.social.map((s) => (
+          <div><dt class="text-ink-soft">{s.label}</dt><dd class="mt-1 font-semibold"><a class="link" href={s.href} rel="noopener" target="_blank">@ndb.restoration.services<span class="sr-only"> (opens in a new tab)</span></a></dd></div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="col-span-12 bg-concrete p-6 sm:p-10 lg:col-span-7 lg:col-start-6" id="request">
+      <h2 class="text-lg">Request assistance</h2>
+      <p class="mt-4 max-w-[52ch]">Send us the basics and we will get back to you. Only the fields not marked optional are needed.</p>
+      <div class="mt-8"><LeadForm id="contact" /></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .call-block { transition: background-color var(--duration-fast) var(--ease-out); }
+  .call-block:hover { background: var(--color-signal-hover); }
+  .call-block svg { transition: transform var(--duration-base) var(--ease-out); }
+  .call-block:hover svg { transform: rotate(-12deg) scale(1.08); }
+</style>

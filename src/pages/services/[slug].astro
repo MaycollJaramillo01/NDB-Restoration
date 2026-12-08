@@ -1,0 +1,155 @@
+---
+import { Picture, Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { services, getService, type Service } from '../../data/services';
+import { site } from '../../config/site';
+import { breadcrumbs, serviceSchema, faqSchema } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { service: s } }));
+}
+const { service: s } = Astro.props as { service: Service };
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Services', path: '/services' },
+  { name: s.name, path: `/services/${s.slug}` },
+];
+const related = s.related.map(getService).filter(Boolean) as Service[];
+const lower = s.name.replace(/ (Restoration|Remediation)$/, '').toLowerCase();
+---
+<BaseLayout title={s.metaTitle} description={s.metaDescription} schema={[serviceSchema(s), breadcrumbs(crumbs), faqSchema(s.faqs)]} serviceView={s.slug}>
+  <!-- Masthead: image band, then the title on the axis. -->
+  <section aria-labelledby="page-title">
+    <figure class="relative h-[34svh] min-h-[240px] overflow-hidden bg-concrete-2 lg:h-[45svh]">
+      <Picture src={s.hero.src} formats={['avif', 'webp']} widths={[640, 960, 1280, 1920]} sizes="100vw" alt={s.hero.alt} loading="eager" fetchpriority="high" class:list={['photo', s.hero.mono && 'photo-mono']} pictureAttributes={{ class: 'contents' }} />
+      {s.hero.caption && <figcaption class="absolute bottom-0 right-0 max-w-[90%] bg-navy-night px-3 py-1.5 text-sm text-white">{s.hero.caption}</figcaption>}
+    </figure>
+    <div class="frame grid-12 gap-y-8 pt-8 pb-[var(--section)] lg:pt-12">
+      <aside class="order-2 col-span-12 lg:order-1 lg:col-span-4" aria-label="Emergency contact">
+        <div class="bg-concrete p-6">
+          <p class="font-semibold">Emergency line, 24/7</p>
+          <a href={site.phone.href} class="display mt-2 block text-md text-navy no-underline hover:underline" data-event="emergency_call_click" data-location="service_aside">{site.phone.display}</a>
+          <p class="mt-4 text-ink-soft">Serving homes and businesses in Atlanta, GA and nearby communities.</p>
+        </div>
+      </aside>
+      <div class="order-1 col-span-12 lg:order-2 lg:col-span-8 lg:col-start-5 xl:col-span-7 xl:col-start-6">
+        <Breadcrumbs items={crumbs} />
+        <h1 id="page-title" class="mt-6 text-lg">{s.title}</h1>
+        <p class="mt-6 max-w-[48ch] text-lead">{s.intro[0]}</p>
+        <p class="mt-5 max-w-[62ch]">{s.intro[1]}</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href={site.phone.href} class="btn btn-signal" data-event="emergency_call_click" data-location="service_masthead"><Icon name="phone" size={18} /> Call for emergency service</a>
+          <a href="#request" class="btn btn-navy">Request assistance</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What it solves. -->
+  <section aria-labelledby="solves-title" class="bg-concrete">
+    <div class="frame grid-12 gap-y-10 py-[var(--section)]">
+      <div class="col-span-12 lg:col-span-4">
+        {s.detail ? (
+          <figure>
+            <div class="aspect-[4/5] overflow-hidden">
+              <Image src={s.detail.src} alt={s.detail.alt} widths={[400, 700, 1000]} sizes="(min-width: 1024px) 30vw, 100vw" class:list={['photo', s.detail.mono && 'photo-mono']} />
+            </div>
+            {s.detail.caption && <figcaption class="mt-3 text-sm text-ink-soft">{s.detail.caption}</figcaption>}
+          </figure>
+        ) : (
+          <p class="display text-md text-navy">{s.summary}</p>
+        )}
+      </div>
+      <div class="col-span-12 lg:col-span-8 lg:col-start-5 xl:col-span-7 xl:col-start-6">
+        <h2 id="solves-title" class="text-lg" data-reveal>What we handle</h2>
+        <ul class="mt-8 grid gap-1.5 sm:grid-cols-2" data-reveal style="--i:1">
+          {s.solves.map((item) => <li class="bg-paper px-5 py-4 font-semibold">{item}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signs. -->
+  <section aria-labelledby="signs-title" class="section">
+    <div class="frame grid-12 gap-y-10">
+      <h2 id="signs-title" class="col-span-12 text-lg lg:col-span-4" data-reveal>Signs to look for</h2>
+      <div class="col-span-12 lg:col-span-8 lg:col-start-5 xl:col-span-7 xl:col-start-6">
+        <ul class="signs columns-1 gap-x-10 sm:columns-2" data-reveal style="--i:1">
+          {s.signs.map((sign) => <li class="mb-5 break-inside-avoid text-lead">{sign}</li>)}
+        </ul>
+        <p class="mt-6 max-w-[60ch]">Noticed one of these? Damage like this tends to spread when it is left alone. Call {site.phone.display} and describe what you are seeing.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process, on a navy field. -->
+  <section aria-labelledby="steps-title" class="on-dark bg-navy-deep text-white">
+    <div class="frame py-[var(--section)]">
+      <h2 id="steps-title" class="text-lg" data-reveal>How we handle {lower}</h2>
+      <ol class="mt-12 space-y-1.5">
+        {s.process.map((step, i) => (
+          <li class:list={['grid gap-3 px-5 py-6 sm:px-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10', i % 2 ? 'bg-navy-row' : 'bg-navy-night']} data-reveal style={`--i:${i}`}>
+            <h3 class="text-md">{step.title}</h3>
+            <p class="max-w-[60ch]">{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Local context. -->
+  <section aria-labelledby="local-title" class="section">
+    <div class="frame grid-12 gap-y-8">
+      <h2 id="local-title" class="col-span-12 text-lg lg:col-span-8" data-reveal>{s.name} in Atlanta</h2>
+      <div class="col-span-12 lg:col-span-8 lg:col-start-5 xl:col-span-7 xl:col-start-6" data-reveal style="--i:1">
+        <p class="max-w-[52ch] text-lead">{s.local}</p>
+        <p class="mt-5 max-w-[60ch]">NDB Restoration is based in Atlanta and serves homes and businesses in the city and nearby communities.</p>
+        <a href="/service-areas" class="link-arrow mt-6 text-navy"><span>Our service area</span><Icon name="arrow" size={18} /></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="bg-concrete"><Faq faqs={s.faqs} heading={`${s.name}: questions`} /></div>
+
+  <!-- Related services. -->
+  <section aria-labelledby="related-title" class="frame pb-[var(--section)] pt-[var(--section)]">
+    <h2 id="related-title" class="text-lg">Related services</h2>
+    <ul class="mt-10 space-y-1.5">
+      {related.map((r) => (
+        <li class="group bg-concrete">
+          <a href={`/services/${r.slug}`} class="grid items-center gap-3 px-6 py-6 no-underline transition-colors duration-200 hover:bg-concrete-2 sm:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_auto] sm:gap-8 sm:px-8">
+            <span class="display text-md">{r.name}</span>
+            <span>{r.summary}</span>
+            <Icon name="arrow" size={22} class="text-navy transition-transform duration-200 group-hover:translate-x-1" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Request form. -->
+  <section aria-labelledby="request-title" class="bg-concrete" id="request">
+    <div class="frame grid-12 gap-y-10 py-[var(--section)]">
+      <div class="col-span-12 lg:col-span-4">
+        <h2 id="request-title" class="text-lg">Request assistance</h2>
+        <p class="mt-6 max-w-[40ch]">Tell us about the damage and how to reach you. For anything urgent, calling is the fastest way to reach us.</p>
+        <a href={site.phone.href} class="display mt-6 block text-md text-navy no-underline hover:underline" data-event="emergency_call_click" data-location="form_aside">{site.phone.display}</a>
+      </div>
+      <div class="col-span-12 lg:col-span-8 lg:col-start-5 xl:col-span-7 xl:col-start-6">
+        <LeadForm id="request" service={s.slug} />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .signs li { padding-left: 1.5rem; position: relative; }
+  .signs li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 0.625rem; height: 0.625rem; background: var(--color-navy); }
+</style>

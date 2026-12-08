@@ -1,0 +1,52 @@
+---
+// The restoration process drawn as one repeated shape: scattered squares (the loss) are
+// gathered, pressed into a ribbon (mitigation) and set in ordered rows (the restored property).
+// Horizontal on wide screens, one zone per step beside its text on phones.
+interface Step { title: string; text: string }
+interface Props { steps: Step[]; heading: string; intro: string; id?: string }
+const { steps, heading, intro, id = 'process' } = Astro.props;
+
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+const S = 11; // square size
+const H = 270, W = 300, mid = H / 2 - S / 2;
+type Sq = { x: number; y: number; c: string };
+const zones: Sq[][] = [[], [], [], []];
+for (let i = 0; i < 34; i++) zones[0].push({ x: 12 + rnd() * 270, y: 14 + rnd() * 236, c: rnd() > 0.5 ? '#c5ced8' : '#a3b3c3' });
+for (let i = 0; i < 34; i++) {
+  const t = rnd(); const spread = 220 * (1 - t) + 40;
+  zones[1].push({ x: 8 + t * 280, y: mid + (rnd() - 0.5) * spread, c: t > 0.55 ? '#5f7894' : '#8ea1b6' });
+}
+for (let col = 0; col < 18; col++) for (let row = -1; row <= 1; row++) zones[2].push({ x: 10 + col * 16, y: mid + row * 15, c: '#1c417f' });
+for (let row = 0; row < 5; row++) for (let col = 0; col < 9; col++) zones[3].push({ x: 22 + col * 30, y: 38 + row * 44, c: '#0e1f38' });
+---
+<section class="section bg-concrete" aria-labelledby={`${id}-title`} id={id}>
+  <div class="frame">
+    <div class="grid-12 gap-y-6">
+      <h2 id={`${id}-title`} class="col-span-12 text-lg md:col-span-6 lg:col-span-5" data-reveal>{heading}</h2>
+      <p class="col-span-12 max-w-[46ch] md:col-span-6 md:col-start-7 lg:col-span-4 lg:col-start-7 md:self-end" data-reveal style="--i:1">{intro}</p>
+    </div>
+
+    <svg class="mt-16 hidden w-full md:block" viewBox={`0 0 ${W * 4} ${H}`} role="img" aria-label="Diagram: scattered squares are gathered into a tight band and then set in ordered rows, showing damage brought under control and restored." data-reveal style="--i:2">
+      {zones.map((z, zi) => (
+        <g transform={`translate(${zi * W} 0)`} class="zone" style={`--z:${zi}`}>
+          {z.map((q) => <rect x={q.x.toFixed(1)} y={q.y.toFixed(1)} width={S} height={S} fill={q.c} />)}
+        </g>
+      ))}
+    </svg>
+
+    <ol class="mt-10 grid gap-y-10 md:mt-8 md:grid-cols-4 md:gap-x-8">
+      {steps.map((s, i) => (
+        <li class="grid grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-5 md:block" data-reveal style={`--i:${i}`}>
+          <svg class="w-full md:hidden" viewBox={`0 0 ${H} ${W}`} aria-hidden="true">
+            {zones[i].map((q) => <rect x={q.y.toFixed(1)} y={q.x.toFixed(1)} width={S} height={S} fill={q.c} />)}
+          </svg>
+          <div>
+            <h3 class="text-md">{s.title}</h3>
+            <p class="mt-3 max-w-[36ch]">{s.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

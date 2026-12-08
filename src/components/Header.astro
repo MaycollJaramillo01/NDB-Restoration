@@ -1,0 +1,140 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import logoMark from '../assets/images/logo-mark.png';
+import { site, nav } from '../config/site';
+import { services } from '../data/services';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href + '/'));
+---
+<div class="on-dark bg-navy-night text-white">
+  <div class="frame flex min-h-10 items-center justify-between gap-4 py-1.5 text-sm">
+    <p><span class="font-semibold">24/7 emergency restoration</span><span class="hidden sm:inline"> · Atlanta, Georgia</span></p>
+    <a href={site.phone.href} class="link-arrow font-semibold" data-event="emergency_call_click" data-location="top_bar">
+      <Icon name="phone" size={16} /><span>{site.phone.display}</span>
+    </a>
+  </div>
+</div>
+
+<header class="site-header relative z-40 bg-paper lg:sticky lg:top-0">
+  <div class="frame flex h-[var(--header-h)] items-center justify-between gap-6">
+    <a href="/" class="flex shrink-0 items-center gap-3 no-underline" aria-label="NDB Restoration, home">
+      <Image src={logoMark} alt="" width={26} height={47} loading="eager" class="h-11 w-auto" />
+      <span class="display text-lead leading-none tracking-[-0.01em] text-navy">NDB Restoration</span>
+    </a>
+
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {nav.map((item) => (
+          item.href === '/services' ? (
+            <li class="has-menu relative flex items-center">
+              <a href={item.href} class:list={['nav-link', isCurrent(item.href) && 'is-current']} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+              <button type="button" class="menu-toggle -ml-2 grid h-11 w-9 place-items-center" aria-expanded="false" aria-controls="services-menu" aria-label="Show all services">
+                <Icon name="chevron" size={18} />
+              </button>
+              <div id="services-menu" class="services-menu absolute left-0 top-full z-50 w-[34rem] bg-white p-6">
+                <ul class="grid grid-cols-2 gap-x-6 gap-y-1">
+                  {services.map((s) => (
+                    <li><a href={`/services/${s.slug}`} class="block py-2 font-semibold no-underline hover:text-navy hover:underline underline-offset-4">{s.name}</a></li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ) : (
+            <li><a href={item.href} class:list={['nav-link', isCurrent(item.href) && 'is-current']} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+          )
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href={site.phone.href} class="btn btn-signal hidden min-h-12 sm:inline-flex" data-event="emergency_call_click" data-location="header">
+        <Icon name="phone" size={18} /> Emergency call
+      </a>
+      <button type="button" class="mobile-toggle grid h-12 w-12 place-items-center bg-concrete lg:hidden" aria-expanded="false" aria-controls="mobile-nav">
+        <span class="sr-only">Menu</span>
+        <Icon name="menu" size={24} class="icon-open" />
+        <Icon name="close" size={24} class="icon-close hidden" />
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-nav" aria-label="Main" class="mobile-nav absolute inset-x-0 top-full max-h-[calc(100svh-var(--header-h))] overflow-y-auto bg-paper pb-10 lg:hidden" hidden>
+    <ul class="frame">
+      {nav.map((item) => (
+        <li><a href={item.href} class="display block py-3 text-lg no-underline" aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+      ))}
+    </ul>
+    <div class="frame mt-6">
+      <p class="text-ink-soft">Services</p>
+      <ul class="mt-2 grid grid-cols-1 gap-x-6 sm:grid-cols-2">
+        {services.map((s) => (<li><a href={`/services/${s.slug}`} class="block py-2.5 font-semibold no-underline">{s.name}</a></li>))}
+      </ul>
+      <a href={site.phone.href} class="btn btn-signal mt-8 w-full" data-event="emergency_call_click" data-location="mobile_menu">
+        <Icon name="phone" size={18} /> Call {site.phone.display}
+      </a>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .nav-link {
+    position: relative; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.75rem;
+    font-weight: 600; text-decoration: none;
+  }
+  .nav-link::after {
+    content: ""; position: absolute; left: 0.75rem; right: 0.75rem; bottom: 0.45rem; height: 2px; background: var(--color-navy);
+    transform: scaleX(0); transform-origin: left; transition: transform var(--duration-base) var(--ease-out);
+  }
+  .nav-link:hover::after, .nav-link.is-current::after { transform: scaleX(1); }
+  .nav-link.is-current { color: var(--color-navy); }
+  .services-menu { box-shadow: 0 18px 40px -12px rgb(10 23 41 / 0.28); } /* taste-skill-ignore: real dropdown overlay */
+  .menu-toggle svg { transition: transform var(--duration-base) var(--ease-out); }
+  .menu-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+  /* Not the hidden attribute: Tailwind's preflight makes [hidden] display:none !important, which
+     no hover rule can override. visibility keeps it out of the tab order and the a11y tree. */
+  .services-menu {
+    visibility: hidden; opacity: 0; transform: translateY(-6px) scale(0.98); transform-origin: top left;
+    transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out), visibility 0s linear var(--duration-fast);
+  }
+  .menu-toggle[aria-expanded="true"] + .services-menu { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+  @media (hover: hover) {
+    /* Short delay before closing so the pointer can travel from the link to the panel. */
+    .services-menu { transition-delay: 120ms, 120ms, calc(var(--duration-fast) + 120ms); }
+    .has-menu:hover > .services-menu { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+  }
+  @media (prefers-reduced-motion: reduce) { .services-menu { transform: none; } }
+  .mobile-nav:not([hidden]) { animation: drop var(--duration-base) var(--ease-out); }
+  @keyframes drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  .mobile-toggle[aria-expanded="true"] .icon-open { display: none; }
+  .mobile-toggle[aria-expanded="true"] .icon-close { display: block; }
+</style>
+
+<script>
+  // Disclosure pattern for the services menu and the mobile menu. Escape closes both.
+  // focusFirst = the mobile menu, shown with the hidden attribute; the desktop menu is shown by CSS from aria-expanded.
+  function wire(toggle: HTMLButtonElement | null, panel: HTMLElement | null, focusFirst = false) {
+    if (!toggle || !panel) return;
+    const set = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      if (focusFirst) panel.hidden = !open;
+      document.documentElement.classList.toggle('menu-open', open && focusFirst);
+      if (open && focusFirst) panel.querySelector<HTMLElement>('a')?.focus();
+    };
+    toggle.addEventListener('click', () => set(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { set(false); toggle.focus(); }
+    });
+    document.addEventListener('click', (e) => {
+      const t = e.target as Node;
+      if (!panel.contains(t) && !toggle.contains(t) && toggle.getAttribute('aria-expanded') === 'true') set(false);
+    });
+    panel.addEventListener('focusout', (e) => {
+      const next = (e as FocusEvent).relatedTarget as Node | null;
+      if (!focusFirst && next && !panel.contains(next) && next !== toggle) set(false);
+    });
+  }
+  wire(document.querySelector('.menu-toggle'), document.getElementById('services-menu'));
+  wire(document.querySelector('.mobile-toggle'), document.getElementById('mobile-nav'), true);
+</script>

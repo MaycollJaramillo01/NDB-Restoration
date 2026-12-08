@@ -1,0 +1,56 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getService } from '../../data/services';
+import { site } from '../../config/site';
+import { breadcrumbs, articleSchema } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('resources');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const path = `/resources/${post.id}`;
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Resources', path: '/resources' }, { name: post.data.title, path }];
+const service = getService(post.data.service);
+const fmt = (d: Date) => new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(d);
+---
+<BaseLayout
+  title={`${post.data.title} | NDB Restoration`}
+  description={post.data.description}
+  schema={[breadcrumbs(crumbs), articleSchema({ title: post.data.title, description: post.data.description, path, published: post.data.published, updated: post.data.updated })]}
+>
+  <article class="frame grid-12 gap-y-10 pb-[var(--section)] pt-10 lg:pt-16" aria-labelledby="page-title">
+    <header class="col-span-12 lg:col-span-8 lg:col-start-5 xl:col-start-6">
+      <Breadcrumbs items={crumbs} />
+      <h1 id="page-title" class="mt-6 text-lg">{post.data.title}</h1>
+      <p class="mt-6 max-w-[52ch] text-lead">{post.data.description}</p>
+      <p class="mt-4 text-ink-soft">By {site.name} · <time datetime={post.data.published.toISOString().slice(0, 10)}>{fmt(post.data.published)}</time></p>
+    </header>
+
+    <aside class="order-last col-span-12 lg:order-none lg:col-span-3 lg:row-start-2" aria-label="Get help">
+      <div class="bg-navy-deep p-6 text-white on-dark lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]">
+        <p class="font-semibold">Need help now?</p>
+        <a href={site.phone.href} class="display mt-2 block text-md no-underline hover:underline" data-event="emergency_call_click" data-location="article_aside">{site.phone.display}</a>
+        <p class="mt-3 text-on-dark-soft">Emergency line, 24/7</p>
+        {service && <a href={`/services/${service.slug}`} class="link-arrow mt-6"><span>{service.name}</span><Icon name="arrow" size={16} /></a>}
+      </div>
+    </aside>
+
+    <div class="col-span-12 lg:col-span-8 lg:col-start-5 lg:row-start-2 xl:col-span-7 xl:col-start-6">
+      <div class="prose-ndb"><Content /></div>
+      <div class="mt-14 bg-concrete p-6 sm:p-8">
+        <p class="font-semibold">Sources</p>
+        <ul class="mt-3 space-y-2">
+          {post.data.sources.map((s) => (<li><a href={s.href} class="link text-navy" rel="noopener">{s.label}</a></li>))}
+        </ul>
+        <p class="mt-4 text-sm text-ink-soft">This guide is general information, not professional advice for your specific property. If anyone is in danger, call 911.</p>
+      </div>
+    </div>
+  </article>
+  <CtaBand photos={false} />
+</BaseLayout>

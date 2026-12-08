@@ -1,0 +1,23 @@
+---
+// The 1895 USGS Atlanta sheet (public domain) as the coverage map, with Atlanta marked.
+// Marker position is measured on the cropped master (see scripts/prepare-images.mjs).
+import { Image } from 'astro:assets';
+import map from '../assets/images/atlanta-map-1895.jpg';
+interface Props { class?: string; sizes?: string }
+const { class: cls, sizes = '(min-width: 1024px) 50vw, 100vw' } = Astro.props;
+---
+<figure class:list={[cls]}>
+  <div class="relative overflow-hidden bg-concrete">
+    <Image src={map} alt="1895 U.S. Geological Survey map of Atlanta and surrounding communities, including Decatur, Buckhead and Stone Mountain" widths={[640, 960, 1290]} sizes={sizes} class="block h-auto w-full grayscale-[0.35] sepia-[0.15]" />
+    <span class="pin absolute" style="left:29%;top:61%" aria-hidden="true"></span>
+    <span class="display absolute bg-navy-night px-2.5 py-1 text-base text-white" style="left:calc(29% + 18px);top:calc(61% - 16px)" aria-hidden="true">Atlanta</span>
+  </div>
+  <figcaption class="mt-3 text-sm text-ink-soft">Atlanta and nearby communities on the 1895 U.S. Geological Survey sheet. Public domain.</figcaption>
+</figure>
+
+<style>
+  .pin { width: 26px; height: 26px; margin: -13px 0 0 -13px; background: var(--color-signal); border: 4px solid #fff; border-radius: 50%; }
+  .pin::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 3px solid var(--color-signal); animation: ping 2.4s var(--ease-out) infinite; }
+  @keyframes ping { from { transform: scale(1); opacity: 0.8; } to { transform: scale(2.4); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .pin::after { animation: none; display: none; } }
+</style>
