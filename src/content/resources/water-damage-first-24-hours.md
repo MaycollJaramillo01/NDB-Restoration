@@ -59,4 +59,4 @@ Opening windows rarely helps in a humid climate like Atlanta’s. Water that has
 
 ## When to call a professional
 
-Call a restoration company if the water has soaked into walls, floors or ceilings, if more than one room is affected, if the water is gray or black, or if you cannot find or stop the source. NDB Restoration’s emergency line is available 24/7 at (404) 369-7787.
+Call a restoration company if the water has soaked into walls, floors or ceilings, if more than one room is affected, if the water is gray or black, or if you cannot find or stop the source. NDB Restoration’s emergency line is available 24/7 at (470) 895-2938.

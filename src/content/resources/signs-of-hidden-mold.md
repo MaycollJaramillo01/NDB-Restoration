@@ -50,4 +50,4 @@ The EPA suggests that if the moldy area is smaller than about 10 square feet (ro
 
 Avoid dry-brushing or scraping visible mold, which can release spores into the air.
 
-NDB Restoration finds the moisture source, contains the area, removes the mold and helps keep it from coming back. Call (404) 369-7787 to arrange an assessment.
+NDB Restoration finds the moisture source, contains the area, removes the mold and helps keep it from coming back. Call (470) 895-2938 to arrange an assessment.

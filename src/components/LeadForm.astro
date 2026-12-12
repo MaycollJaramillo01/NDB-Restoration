@@ -109,7 +109,7 @@ const endpoint = integrations.formEndpoint;
 </style>
 
 <script>
-  const PHONE = '(404) 369-7787';
+  const PHONE = '(470) 895-2938';
   document.querySelectorAll<HTMLFormElement>('form.lead-form').forEach((form) => {
     const startedAt = Date.now();
     let started = false;
@@ -168,12 +168,12 @@ const endpoint = integrations.formEndpoint;
 
       const data = new FormData(form);
       if (data.get('_gotcha') || Date.now() - startedAt < 3000) {
-        status.innerHTML = `<p class="font-semibold">Something went wrong. Please call us at <a class="link" href="tel:+14043697787">${PHONE}</a>.</p>`;
+        status.innerHTML = `<p class="font-semibold">Something went wrong. Please call us at <a class="link" href="tel:+14708952938">${PHONE}</a>.</p>`;
         return;
       }
       const endpoint = form.dataset.endpoint;
       if (!endpoint) {
-        status.innerHTML = `<p class="font-semibold">Online requests are not connected yet, so this form could not be sent. Please call <a class="link" href="tel:+14043697787">${PHONE}</a> or email <a class="link" href="mailto:ndbrestorationga@gmail.com">ndbrestorationga@gmail.com</a>.</p>`;
+        status.innerHTML = `<p class="font-semibold">Online requests are not connected yet, so this form could not be sent. Please call <a class="link" href="tel:+14708952938">${PHONE}</a> or email <a class="link" href="mailto:ndbrestorationga@gmail.com">ndbrestorationga@gmail.com</a>.</p>`;
         return;
       }
       const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
@@ -184,11 +184,11 @@ const endpoint = integrations.formEndpoint;
         (window as any).ndbTrack?.('form_submit_success', { form_id: form.id, damage_type: data.get('damage_type'), property_type: data.get('property_type') });
         const name = String(data.get('name') || '').split(' ')[0];
         form.reset();
-        status.innerHTML = `<div class="bg-concrete p-5 text-ink"><p class="display text-md">Request received${name ? `, ${name.replace(/[<>&"]/g, '')}` : ''}.</p><p class="mt-2">We will contact you at the number you gave us. If the damage is getting worse, call <a class="link" href="tel:+14043697787">${PHONE}</a> now.</p></div>`;
+        status.innerHTML = `<div class="bg-concrete p-5 text-ink"><p class="display text-md">Request received${name ? `, ${name.replace(/[<>&"]/g, '')}` : ''}.</p><p class="mt-2">We will contact you at the number you gave us. If the damage is getting worse, call <a class="link" href="tel:+14708952938">${PHONE}</a> now.</p></div>`;
         status.querySelector('div')?.setAttribute('tabindex', '-1');
         status.querySelector<HTMLElement>('div')?.focus();
       } catch {
-        status.innerHTML = `<p class="font-semibold">Your request could not be sent. Please try again, or call <a class="link" href="tel:+14043697787">${PHONE}</a>.</p>`;
+        status.innerHTML = `<p class="font-semibold">Your request could not be sent. Please try again, or call <a class="link" href="tel:+14708952938">${PHONE}</a>.</p>`;
       } finally {
         button.removeAttribute('aria-busy'); button.disabled = false; button.textContent = 'Request assistance';
       }

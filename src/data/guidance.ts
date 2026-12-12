@@ -76,7 +76,7 @@ export const homeFaqs = [
   },
   {
     q: 'Do you provide emergency restoration services?',
-    a: 'Yes. Our team is available 24 hours a day, 7 days a week for emergency restoration. Call (404) 369-7787 whenever water, fire, storm or mold damage needs immediate attention.',
+    a: 'Yes. Our team is available 24 hours a day, 7 days a week for emergency restoration. Call (470) 895-2938 whenever water, fire, storm or mold damage needs immediate attention.',
   },
   {
     q: 'How does the restoration process work?',
@@ -92,6 +92,6 @@ export const homeFaqs = [
   },
   {
     q: 'Which areas do you serve?',
-    a: 'We are based in Atlanta, Georgia and serve homes and businesses in Atlanta and nearby communities. Call (404) 369-7787 to confirm service at your address.',
+    a: 'We are based in Atlanta, Georgia and serve homes and businesses in Atlanta and nearby communities. Call (470) 895-2938 to confirm service at your address.',
   },
 ];

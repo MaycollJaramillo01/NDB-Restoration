@@ -51,4 +51,4 @@ An opening in the roof, a broken window or a damaged door lets in more water eve
 
 ## 6. Get help with the damage
 
-NDB Restoration secures storm-damaged properties, removes water, dries the structure and repairs the damage. We also offer tree services for trees and limbs brought down by the storm. Our emergency line is available 24/7 at (404) 369-7787.
+NDB Restoration secures storm-damaged properties, removes water, dries the structure and repairs the damage. We also offer tree services for trees and limbs brought down by the storm. Our emergency line is available 24/7 at (470) 895-2938.

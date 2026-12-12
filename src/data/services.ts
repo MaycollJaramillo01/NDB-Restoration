@@ -45,7 +45,7 @@ export const services: Service[] = [
     title: 'Water damage restoration in Atlanta, GA',
     metaTitle: 'Water Damage Restoration in Atlanta, GA | 24/7 | NDB Restoration',
     metaDescription:
-      'Burst pipe, leak or flooding in Atlanta? NDB Restoration extracts water, dries the structure and repairs the damage for homes and businesses. Call (404) 369-7787, 24/7.',
+      'Burst pipe, leak or flooding in Atlanta? NDB Restoration extracts water, dries the structure and repairs the damage for homes and businesses. Call (470) 895-2938, 24/7.',
     summary: 'Water extraction, drying and repairs after leaks, burst pipes and flooding.',
     terms: ['Burst pipes', 'Appliance leaks', 'Flooding'],
     featured: true,
@@ -95,7 +95,7 @@ export const services: Service[] = [
     title: 'Fire and smoke damage restoration in Atlanta',
     metaTitle: 'Fire & Smoke Damage Restoration in Atlanta, GA | NDB Restoration',
     metaDescription:
-      'After a fire in Atlanta, NDB Restoration secures the property, cleans smoke and soot, and manages the restoration and reconstruction. Call (404) 369-7787, 24/7.',
+      'After a fire in Atlanta, NDB Restoration secures the property, cleans smoke and soot, and manages the restoration and reconstruction. Call (470) 895-2938, 24/7.',
     summary: 'Cleanup and restoration for properties affected by fire, smoke and soot.',
     terms: ['Smoke and soot', 'Water from firefighting', 'Reconstruction'],
     featured: true,
@@ -142,7 +142,7 @@ export const services: Service[] = [
     title: 'Mold remediation in Atlanta, GA',
     metaTitle: 'Mold Remediation & Removal in Atlanta, GA | NDB Restoration',
     metaDescription:
-      'Mold in your Atlanta home or building? NDB Restoration finds the moisture source, contains the area, removes the mold and helps prevent it from returning. Call (404) 369-7787.',
+      'Mold in your Atlanta home or building? NDB Restoration finds the moisture source, contains the area, removes the mold and helps prevent it from returning. Call (470) 895-2938.',
     summary: 'Identifying, containing and removing mold, and fixing the moisture behind it.',
     terms: ['Containment', 'Removal', 'Moisture source'],
     featured: true,
@@ -190,7 +190,7 @@ export const services: Service[] = [
     title: 'Storm damage restoration in Atlanta',
     metaTitle: 'Storm Damage Restoration in Atlanta, GA | NDB Restoration',
     metaDescription:
-      'Roof leaks, fallen limbs, broken windows or flooding after a storm in Atlanta? NDB Restoration secures the property and repairs storm damage. Call (404) 369-7787, 24/7.',
+      'Roof leaks, fallen limbs, broken windows or flooding after a storm in Atlanta? NDB Restoration secures the property and repairs storm damage. Call (470) 895-2938, 24/7.',
     summary: 'Recovery after severe weather: water intrusion, roof and window damage, debris.',
     terms: ['Wind and hail', 'Water intrusion', 'Fallen trees'],
     featured: true,
@@ -236,7 +236,7 @@ export const services: Service[] = [
     title: 'Water extraction services in Atlanta',
     metaTitle: 'Emergency Water Extraction in Atlanta, GA | NDB Restoration',
     metaDescription:
-      'Standing water in your Atlanta home or business? NDB Restoration pumps and extracts water from floors, carpet, basements and crawl spaces. Call (404) 369-7787, 24/7.',
+      'Standing water in your Atlanta home or business? NDB Restoration pumps and extracts water from floors, carpet, basements and crawl spaces. Call (470) 895-2938, 24/7.',
     summary: 'Pumping and extracting standing water from floors, carpet, basements and crawl spaces.',
     terms: ['Standing water', 'Wet carpet', 'Basements'],
     featured: false,
@@ -278,7 +278,7 @@ export const services: Service[] = [
     title: 'Structural drying in Atlanta',
     metaTitle: 'Structural Drying & Dehumidification in Atlanta, GA | NDB Restoration',
     metaDescription:
-      'NDB Restoration dries walls, subfloors and framing after water damage in Atlanta, with moisture checks until materials are truly dry. Call (404) 369-7787.',
+      'NDB Restoration dries walls, subfloors and framing after water damage in Atlanta, with moisture checks until materials are truly dry. Call (470) 895-2938.',
     summary: 'Drying walls, floors and framing after water damage, checked until it is truly dry.',
     terms: ['Air movers', 'Dehumidifiers', 'Moisture checks'],
     featured: false,
@@ -320,7 +320,7 @@ export const services: Service[] = [
     title: 'Residential restoration in Atlanta',
     metaTitle: 'Home Damage Restoration in Atlanta, GA | NDB Restoration',
     metaDescription:
-      'Water, fire, mold and storm damage restoration for Atlanta homeowners, from the emergency response to the final repairs. Call NDB Restoration at (404) 369-7787, 24/7.',
+      'Water, fire, mold and storm damage restoration for Atlanta homeowners, from the emergency response to the final repairs. Call NDB Restoration at (470) 895-2938, 24/7.',
     summary: 'Restoration for homeowners, from the first emergency call to the final repairs.',
     terms: ['Single-family homes', 'Emergency response', 'Repairs'],
     featured: false,
@@ -361,7 +361,7 @@ export const services: Service[] = [
     title: 'Commercial restoration in Atlanta',
     metaTitle: 'Commercial Property Restoration in Atlanta, GA | NDB Restoration',
     metaDescription:
-      'Water, fire, mold and storm damage restoration for Atlanta businesses and commercial properties. Emergency line available 24/7: (404) 369-7787.',
+      'Water, fire, mold and storm damage restoration for Atlanta businesses and commercial properties. Emergency line available 24/7: (470) 895-2938.',
     summary: 'Restoration for businesses and commercial properties, planned around your operations.',
     terms: ['Offices and retail', 'Multi-unit buildings', 'Facilities'],
     featured: false,

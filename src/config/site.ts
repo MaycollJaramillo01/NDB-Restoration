@@ -10,9 +10,9 @@ export const site = {
   description:
     'Water, fire, mold and storm damage restoration for homes and businesses in Atlanta, Georgia. Emergency line available 24/7.',
   phone: {
-    display: '(404) 369-7787',
-    href: 'tel:+14043697787',
-    e164: '+1-404-369-7787',
+    display: '(470) 895-2938',
+    href: 'tel:+14708952938',
+    e164: '+1-470-895-2938',
   },
   email: 'ndbrestorationga@gmail.com',
   // Service-area business: no street address is published (see inventory: the address listed
