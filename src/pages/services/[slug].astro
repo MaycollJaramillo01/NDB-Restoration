@@ -59,7 +59,7 @@ const lower = s.name.replace(/ (Restoration|Remediation)$/, '').toLowerCase();
             <div class="aspect-[4/5] overflow-hidden">
               <Image src={s.detail.src} alt={s.detail.alt} widths={[400, 700, 1000]} sizes="(min-width: 1024px) 30vw, 100vw" class:list={['photo', s.detail.mono && 'photo-mono']} />
             </div>
-            {s.detail.caption && <figcaption class="mt-3 text-sm text-ink-soft">{s.detail.caption}</figcaption>}
+            {s.detail.caption && <figcaption class="mt-3 text-sm text-ink-soft">{s.detail.caption}{s.detail.project && <> <a href="/our-work" class="font-semibold text-navy underline underline-offset-2 hover:no-underline">See the project</a></>}</figcaption>}
           </figure>
         ) : (
           <p class="display text-md text-navy">{s.summary}</p>

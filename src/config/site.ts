@@ -30,6 +30,7 @@ export const site = {
 export const nav = [
   { label: 'About', href: '/about' },
   { label: 'Services', href: '/services' },
+  { label: 'Our Work', href: '/our-work' },
   { label: 'Service Areas', href: '/service-areas' },
   { label: 'Resources', href: '/resources' },
   { label: 'Contact', href: '/contact' },

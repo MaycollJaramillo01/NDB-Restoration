@@ -1,5 +1,4 @@
 import type { ImageMetadata } from 'astro';
-import waterExtraction from '../assets/images/water-extraction.jpg';
 import fireInspection from '../assets/images/fire-inspection.jpg';
 import moldWall from '../assets/images/mold-wall.jpg';
 import moldWide from '../assets/images/mold-wide.jpg';
@@ -8,10 +7,11 @@ import floodPumping from '../assets/images/atlanta-flood-pumping-2009.jpg';
 import flood2009 from '../assets/images/atlanta-flood-2009.jpg';
 import kitchen from '../assets/images/kitchen-finished.jpg';
 import skyline from '../assets/images/atlanta-skyline.jpg';
+import { projectPhoto } from './projects';
 
 export interface Step { title: string; text: string }
 export interface Faq { q: string; a: string }
-export interface Picture { src: ImageMetadata; alt: string; caption?: string; mono?: boolean }
+export interface Picture { src: ImageMetadata; alt: string; caption?: string; mono?: boolean; /** Links the caption to the Our Work page. */ project?: boolean }
 
 export interface Service {
   slug: string;
@@ -51,7 +51,7 @@ export const services: Service[] = [
     featured: true,
     // ponytail: masthead heroes need a source ≥1536px wide; the 704px water shot sits in the 4:5 detail slot instead.
     hero: { src: flood2009, alt: 'Floodwater covering an Atlanta interstate in September 2009, with a survey boat in the foreground', caption: flood2009Caption, mono: true },
-    detail: { src: waterExtraction, alt: 'Technicians in protective suits removing standing water from a living room with wet vacuums', mono: true },
+    detail: { src: projectPhoto('upstairs-hallway-bathroom-vacuuming-exposed-materials.jpg'), alt: 'Technician in a protective suit vacuuming exposed materials in a hallway bathroom after water damage', caption: 'Vacuuming exposed materials in a hallway bathroom. NDB Restoration project photo.', project: true },
     intro: [
       'Water moves fast. Within minutes it runs under flooring, wicks up drywall and soaks into insulation, and the damage keeps growing until the water is removed and the building is dry.',
       'NDB Restoration handles water damage from the emergency through the repairs: we remove the water, dry the structure, deal with damaged materials and restore the rooms that were affected. Our emergency line is available 24/7.',
@@ -241,7 +241,7 @@ export const services: Service[] = [
     terms: ['Standing water', 'Wet carpet', 'Basements'],
     featured: false,
     hero: { src: floodPumping, alt: 'Floodwater being pumped out of a flooded building through a large hose in Atlanta, October 2009', caption: 'Floodwater being pumped from an Atlanta building after the September 2009 floods. Photo: FEMA / George Armstrong.', mono: true },
-    detail: { src: waterExtraction, alt: 'Technicians in protective suits removing standing water from a living room with wet vacuums', mono: true },
+    detail: { src: projectPhoto('basement-living-room-initial-moisture-inspection.jpg'), alt: 'Thermal moisture reader held over a basement living-room floor', caption: 'Initial moisture inspection in a basement living room. NDB Restoration project photo.', project: true },
     intro: [
       'Extraction is the first step of any water damage job. The more water that is physically removed at the start, the less time and equipment the drying takes, and the less the water soaks into the building.',
       'NDB Restoration removes standing water from living areas, basements and crawl spaces, and extracts water from carpet and pad. When carpet cannot be saved, we remove it so the floor beneath can dry.',
@@ -283,7 +283,7 @@ export const services: Service[] = [
     terms: ['Air movers', 'Dehumidifiers', 'Moisture checks'],
     featured: false,
     hero: { src: floodPumping, alt: 'Floodwater being pumped out of a flooded building through a large hose in Atlanta, October 2009', caption: 'Floodwater being pumped from an Atlanta building after the September 2009 floods. Photo: FEMA / George Armstrong.', mono: true },
-    detail: { src: waterExtraction, alt: 'Technicians in protective suits removing standing water from a living room with wet vacuums', mono: true },
+    detail: { src: projectPhoto('basement-living-room-drying-equipment-in-place.jpg'), alt: 'Rows of air movers drying a basement living room', caption: 'Drying equipment in place in a basement living room. NDB Restoration project photo.', project: true },
     intro: [
       'A floor can feel dry while the subfloor, drywall and framing underneath are still wet. Moisture left inside the structure leads to warping, odors and mold weeks later.',
       'Structural drying removes that hidden moisture. NDB Restoration sets up air movement and dehumidification for the space and checks the materials until they are back to normal moisture levels.',

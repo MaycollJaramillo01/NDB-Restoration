@@ -2,11 +2,11 @@
 
 | Item | Status on the site | Action needed |
 |---|---|---|
-| Photographs | The original site's images (water, fire, mold, storm) are AI-generated: one carries a Gemini watermark (cropped out), and the logos on the suits are distorted ("NOB"). They are used as illustrations only, never as project photos. The spray and kitchen images are of unknown origin. | Replace with real job-site photos (crew, equipment, before/after). Then add the Projects / Our Work page (not published for now). |
+| Photographs | Real job-site photos (Dec 2026): 72 photos from one residential water mitigation project, from the client's "Web Portfolio" PDF, in `src/assets/images/projects/water-mitigation/` and on `/our-work`. They also replace the AI image on the Water Damage, Water Extraction and Structural Drying pages and in the CTA band. Photos where the uniform logo was added digitally carry an asterisk note. The fire, mold and storm images are still AI-generated illustrations ("NOB" logos); the kitchen image is of unknown origin. The "Photos by Area" PDF only holds 200px thumbnails and was not used. | Send real fire, mold and storm job photos (originals, not thumbnails) to replace the remaining AI images. |
 | Atlanta photos | 4 open-licence images from Wikimedia Commons (USGS, FEMA, CC BY 2.0), credited in the footer. | None. |
 | Address | Not published. The directory address "1 Philips Dr NW" is a downtown arena. | Confirm whether there is an office address. The business is set up as a service-area business. |
 | Years of experience | "25 years" (Qdexx directory) **not** published. | Confirm and add to the About page if it is accurate. |
-| Certifications, licences, insurance | None published (the old site said "certified" without naming anything). | Provide IICRC or state licence numbers if they exist. |
+| Certifications, licences, insurance | None published (the old site said "certified" without naming anything). The client holds a water damage technician certification and wants its logo on the site (Dec 2026). | Get the logo file (SVG or PNG with transparent background), the certifying body and the certificate type, and confirm the body's logo-use rules before publishing it. |
 | Office hours | Only the 24/7 emergency line is published. Directory hours contradict each other. | Confirm. |
 | Service area | "Atlanta and nearby communities". No city pages were created. | Provide the actual list of cities/counties before creating location pages. |
 | Social media | Instagram @ndb.restoration.services (linked from the old site). The old Facebook link pointed only to facebook.com, so it was omitted. | Confirm both profiles. |
