@@ -15,6 +15,10 @@ export const site = {
     e164: '+1-470-895-2938',
   },
   email: 'ndbrestorationga@gmail.com',
+  // ponytail: WhatsApp assumed on the main line; give it its own number here if the client uses another.
+  whatsapp: `https://wa.me/14708952938?text=${encodeURIComponent('Hi NDB Restoration, I need help with property damage.')}`,
+  // IICRC logo use is reserved to IICRC Certified Firms; NDB's registration was confirmed by the team (Dec 2026).
+  certification: 'IICRC-certified water damage technician',
   // Service-area business: no street address is published (see inventory: the address listed
   // in some directories, 1 Philips Dr NW, is a downtown arena and has not been confirmed).
   city: 'Atlanta',

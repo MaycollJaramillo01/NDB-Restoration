@@ -1,5 +1,6 @@
 ---
-import { Picture } from 'astro:assets';
+import { Picture, Image } from 'astro:assets';
+import iicrc from '../assets/images/iicrc-logo.png';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Icon from '../components/Icon.astro';
@@ -80,6 +81,13 @@ const aboutSchema = { '@context': 'https://schema.org', '@type': 'AboutPage', ur
         ))}
         <div class="bg-concrete px-6 py-5"><dt class="text-ink-soft">Phone</dt><dd class="mt-1 font-semibold"><a class="link" href={site.phone.href} data-location="about_details">{site.phone.display}</a></dd></div>
         <div class="bg-concrete px-6 py-5"><dt class="text-ink-soft">Email</dt><dd class="mt-1 break-all font-semibold"><a class="link" href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+        <div id="certification" class="scroll-mt-[calc(var(--header-h)+1rem)] bg-concrete px-6 py-5 sm:col-span-2">
+          <dt class="text-ink-soft">Certification</dt>
+          <dd class="mt-1 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <span><span class="block font-semibold">{site.certification[0].toUpperCase() + site.certification.slice(1)}</span><span class="mt-1 block text-ink-soft">An industry certification recognized across the United States.</span></span>
+            <Image src={iicrc} alt="IICRC, Institute of Inspection Cleaning and Restoration Certification" height={56} densities={[1, 2]} class="h-14 w-auto shrink-0 self-start bg-white p-2 sm:self-auto" />
+          </dd>
+        </div>
       </dl>
       <div class="col-span-12 lg:col-span-8 lg:col-start-5 xl:col-start-6">
         <a href="/contact" class="link-arrow text-navy"><span>Contact us</span><Icon name="arrow" size={18} /></a>
