@@ -7,6 +7,8 @@ import { services } from '../data/services';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href + '/'));
+// On a service page the mobile menu opens with the services list already expanded.
+const servicesOpen = isCurrent('/services');
 ---
 <div class="on-dark bg-navy-night text-white">
   <div class="frame flex min-h-10 items-center justify-between gap-4 py-1.5 text-sm">
@@ -18,7 +20,7 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
 </div>
 
 <header class="site-header relative z-40 bg-paper lg:sticky lg:top-0">
-  <div class="frame flex h-[var(--header-h)] items-center justify-between gap-6">
+  <div class="frame flex h-[var(--header-h)] items-center justify-between gap-4 xl:gap-6">
     <a href="/" class="flex shrink-0 items-center gap-3 no-underline" aria-label="NDB Restoration, home">
       <Image src={logoMark} alt="" width={26} height={47} loading="eager" class="h-11 w-auto" />
       <span class="display text-lead leading-none tracking-[-0.01em] text-navy">NDB Restoration</span>
@@ -49,7 +51,7 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
     </nav>
 
     <div class="flex items-center gap-2">
-      <a href={site.phone.href} class="btn btn-signal hidden min-h-12 sm:inline-flex" data-event="emergency_call_click" data-location="header">
+      <a href={site.phone.href} class="btn btn-signal hidden min-h-12 whitespace-nowrap sm:inline-flex" data-event="emergency_call_click" data-location="header">
         <Icon name="phone" size={18} /> Emergency call
       </a>
       <button type="button" class="mobile-toggle grid h-12 w-12 place-items-center bg-concrete lg:hidden" aria-expanded="false" aria-controls="mobile-nav">
@@ -63,14 +65,24 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
   <nav id="mobile-nav" aria-label="Main" class="mobile-nav absolute inset-x-0 top-full max-h-[calc(100svh-var(--header-h))] overflow-y-auto bg-paper pb-10 lg:hidden" hidden>
     <ul class="frame">
       {nav.map((item) => (
-        <li><a href={item.href} class="display block py-3 text-lg no-underline" aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        item.href === '/services' ? (
+          <li>
+            <div class="flex items-center justify-between gap-4">
+              <a href={item.href} class="display block py-3 text-lg no-underline" aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+              <button type="button" class="m-sub-toggle grid h-12 w-12 shrink-0 place-items-center bg-concrete" aria-expanded={servicesOpen ? 'true' : 'false'} aria-controls="m-services" aria-label="Show all services">
+                <Icon name="chevron" size={22} />
+              </button>
+            </div>
+            <ul id="m-services" class="mb-2 grid gap-x-6 bg-concrete px-4 py-2 sm:grid-cols-2" hidden={!servicesOpen}>
+              {services.map((s) => (<li><a href={`/services/${s.slug}`} class="block py-2.5 font-semibold no-underline" aria-current={isCurrent(`/services/${s.slug}`) ? 'page' : undefined}>{s.name}</a></li>))}
+            </ul>
+          </li>
+        ) : (
+          <li><a href={item.href} class="display block py-3 text-lg no-underline" aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        )
       ))}
     </ul>
     <div class="frame mt-6">
-      <p class="text-ink-soft">Services</p>
-      <ul class="mt-2 grid grid-cols-1 gap-x-6 sm:grid-cols-2">
-        {services.map((s) => (<li><a href={`/services/${s.slug}`} class="block py-2.5 font-semibold no-underline">{s.name}</a></li>))}
-      </ul>
       <a href={site.phone.href} class="btn btn-signal mt-8 w-full" data-event="emergency_call_click" data-location="mobile_menu">
         <Icon name="phone" size={18} /> Call {site.phone.display}
       </a>
@@ -81,8 +93,10 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
 <style>
   .nav-link {
     position: relative; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.75rem;
-    font-weight: 600; text-decoration: none;
+    font-weight: 600; text-decoration: none; white-space: nowrap;
   }
+  /* Six links share the bar with the logo and the call button from 1024px; tighten until 1280px. */
+  @media (max-width: 1279px) { .nav-link { padding: 0 0.5rem; } .nav-link::after { left: 0.5rem; right: 0.5rem; } }
   .nav-link::after {
     content: ""; position: absolute; left: 0.75rem; right: 0.75rem; bottom: 0.45rem; height: 2px; background: var(--color-navy);
     transform: scaleX(0); transform-origin: left; transition: transform var(--duration-base) var(--ease-out);
@@ -90,8 +104,8 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
   .nav-link:hover::after, .nav-link.is-current::after { transform: scaleX(1); }
   .nav-link.is-current { color: var(--color-navy); }
   .services-menu { box-shadow: 0 18px 40px -12px rgb(10 23 41 / 0.28); } /* taste-skill-ignore: real dropdown overlay */
-  .menu-toggle svg { transition: transform var(--duration-base) var(--ease-out); }
-  .menu-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .menu-toggle :global(svg), .m-sub-toggle :global(svg) { transition: transform var(--duration-base) var(--ease-out); }
+  .menu-toggle[aria-expanded="true"] :global(svg), .m-sub-toggle[aria-expanded="true"] :global(svg) { transform: rotate(180deg); }
   /* Not the hidden attribute: Tailwind's preflight makes [hidden] display:none !important, which
      no hover rule can override. visibility keeps it out of the tab order and the a11y tree. */
   .services-menu {
@@ -107,8 +121,8 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
   @media (prefers-reduced-motion: reduce) { .services-menu { transform: none; } }
   .mobile-nav:not([hidden]) { animation: drop var(--duration-base) var(--ease-out); }
   @keyframes drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-  .mobile-toggle[aria-expanded="true"] .icon-open { display: none; }
-  .mobile-toggle[aria-expanded="true"] .icon-close { display: block; }
+  .mobile-toggle[aria-expanded="true"] :global(.icon-open) { display: none; }
+  .mobile-toggle[aria-expanded="true"] :global(.icon-close) { display: block; }
 </style>
 
 <script>
@@ -137,4 +151,12 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
   }
   wire(document.querySelector('.menu-toggle'), document.getElementById('services-menu'));
   wire(document.querySelector('.mobile-toggle'), document.getElementById('mobile-nav'), true);
+  // Services list inside the mobile menu: an inline disclosure, so no outside-click or Escape handling.
+  const sub = document.querySelector<HTMLButtonElement>('.m-sub-toggle');
+  const subList = document.getElementById('m-services');
+  sub?.addEventListener('click', () => {
+    const open = sub.getAttribute('aria-expanded') !== 'true';
+    sub.setAttribute('aria-expanded', String(open));
+    if (subList) subList.hidden = !open;
+  });
 </script>
