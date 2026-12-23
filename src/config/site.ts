@@ -51,5 +51,9 @@ export const integrations = {
   formEndpoint: import.meta.env.PUBLIC_FORM_ENDPOINT ?? '',
   gtmId: import.meta.env.PUBLIC_GTM_ID ?? '',
   ga4Id: import.meta.env.PUBLIC_GA4_ID ?? '',
+  // NDB's own Google Ads account (435-412-3705). The tag proves to Google that this site belongs to the business in the
+  // ads, whose number, (470) 308-9291, is not the site's; the label counts taps on the phone number.
+  googleAdsId: 'AW-18607209887',
+  googleAdsCallLabel: 'AW-18607209887/scMCCNTMmtMdEJ_7zahF',
   gscVerification: import.meta.env.PUBLIC_GSC_VERIFICATION ?? '',
 };

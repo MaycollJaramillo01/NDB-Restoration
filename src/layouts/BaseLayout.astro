@@ -22,7 +22,7 @@ const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', site.url
 const ogImage = new URL(image, site.url).href;
 const lang = Astro.currentLocale ?? 'en';
 const jsonLd = [business(), website(), ...schema];
-const { gtmId, ga4Id, gscVerification } = integrations;
+const { gtmId, ga4Id, googleAdsId, googleAdsCallLabel, gscVerification } = integrations;
 ---
 <!doctype html>
 <html lang={lang} id="top">
@@ -53,6 +53,15 @@ const { gtmId, ga4Id, gscVerification } = integrations;
     {gscVerification && <meta name="google-site-verification" content={gscVerification} />}
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- Google tag of the Google Ads account, installed directly: through GTM it would not verify the domain. -->
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${googleAdsId}`}></script>
+    <script is:inline define:vars={{ googleAdsId, googleAdsCallLabel }}>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date()); window.gtag('config', googleAdsId);
+      window.ndbAdsCall = function () { window.gtag('event', 'conversion', { send_to: googleAdsCallLabel }); };
+    </script>
 
     <!-- Analytics: events always go to dataLayer; tags load only when an ID is configured. -->
     <script is:inline define:vars={{ gtmId, ga4Id, serviceView }}>
@@ -87,6 +96,7 @@ const { gtmId, ga4Id, gscVerification } = integrations;
         const a = (e.target as Element).closest?.('a');
         if (!a) return;
         const href = a.getAttribute('href') || '';
+        if (href.startsWith('tel:')) (window as any).ndbAdsCall?.();
         const track = (window as any).ndbTrack;
         if (!track) return;
         const link_location = a.dataset.location || 'content';
